@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SPOT — Andrew Kim</title>
+  <meta name="description" content="SPOT: an app that helps New York street food vendors get legal and stay legal. First place, Civic by Design Hackathon 2026.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="logo" href="index.html">Andrew Kim</a>
+    <p class="status">Currently in New York <span id="clock">--:--</span></p>
+    <nav class="main-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="work.html">Work</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- 1. 제목 + 한 줄 소개 + 대표 이미지 -->
+    <section class="case-hero">
+      <p class="case-type">Hackathon, first place, Civic by Design 2026</p>
+      <h1>SPOT</h1>
+      <p class="case-lede">An app that helps New York street food vendors get legal and stay legal, from the first license to the curb they park on.</p>
+      <img class="case-cover" src="images/spot/cover.jpg" alt="The SPOT logo, a yellow wordmark on a grainy black block, beside two phone screens that measure a food cart on the street and tell the vendor to move back 2 feet." width="1920" height="1080">
+    </section>
+
+    <!-- 2. 이야기 + 스펙 시트 -->
+    <section class="case-section">
+      <h2 class="case-label">Overview</h2>
+      <div class="case-story">
+        <p>Getting a food cart permit in New York means dealing with about five offices, a years-long waitlist and a single letter in the mail with a 90-day deadline. By April 2025, 823 people held the license, but only 382 had a permit. The city says it doesn’t know why.</p>
+        <p>Over two days at Parsons, our team started from food trucks and looked for where vendors and the city lose each other. We interviewed vendors on the street. Most don’t speak English as a first language, and one ticket can cost them a day of work.</p>
+        <p>SPOT turns the paperwork into steps with dates, read out loud in the vendor’s language. Before opening, the vendor points the camera at the cart and the curb, and the app checks the city’s rules before an inspector does.</p>
+        <p>Team 10 won first place.</p>
+      </div>
+      <aside class="spec" aria-label="Project details">
+        <dl>
+          <div><dt>Year</dt><dd>2026</dd></div>
+          <div><dt>Event</dt><dd>Civic by Design Hackathon, AIGA × Designpreneurs, Parsons</dd></div>
+          <div><dt>Result</dt><dd>First place</dd></div>
+          <div><dt>Team</dt><dd>Team 10</dd></div>
+          <div><dt>My part</dt><dd>Vendor interviews, the cart checklist, the AR camera check</dd></div>
+          <div><dt>Tools</dt><dd>Figma, FigJam</dd></div>
+        </dl>
+      </aside>
+    </section>
+
+    <!-- 3. 과정 -->
+    <section class="case-section">
+      <h2 class="case-label">The app</h2>
+      <ol class="steps steps--numbered">
+        <li class="step">
+          <figure class="step-media">
+            <img src="images/spot/problem.jpg" alt="A yellow Mobile Food Vendor permit decal with a large blue A grade, permit number FV 14076 and rows of punched dates." width="1920" height="1080" loading="lazy">
+          </figure>
+          <div class="step-text">
+            <h3>One letter, one deadline.</h3>
+            <p>This decal is what every legal cart has to show. Behind it sit a license, a permit, a food safety course, a tax certificate and a commissary, each from a different office, and nobody tells you which to start first.</p>
+          </div>
+        </li>
+        <li class="step">
+          <figure class="step-media">
+            <img src="images/spot/checklist.jpg" alt="Two phone screens. Check my cart: buttons to scan the spot or the cart and a list of last check items. Map: Midtown blocks colored by where vending is allowed." width="1920" height="1080" loading="lazy">
+          </figure>
+          <div class="step-text">
+            <h3>A checklist that doesn’t feel like one.</h3>
+            <p>I redesigned the city’s paper Food Vendor Checklist. Instead of a form, the vendor gets one line: what to fix before selling today. The map shows which blocks are open right now.</p>
+          </div>
+        </li>
+        <li class="step">
+          <figure class="step-media">
+            <img src="images/spot/camera.jpg" alt="Four phone screens of the camera check: scanning the curb, measuring the cart, a red zone showing the cart is 2 feet too close to the crosswalk, and a blue line showing you can vend here." width="1920" height="1080" loading="lazy">
+          </figure>
+          <div class="step-text">
+            <h3>Point the camera at the cart.</h3>
+            <p>The camera finds the curb, measures the cart and draws the rules into the street. If the cart sits 8 feet from a crosswalk instead of 10, a red zone shows exactly how far to roll it back.</p>
+          </div>
+        </li>
+        <li class="step">
+          <figure class="step-media">
+            <img src="images/spot/paperwork.jpg" alt="Three screens: the Food Safety Course step with cost, length and languages; the Supervisory license step due January 31; and a wallet of permits and licenses with renewal dates." width="1920" height="1080" loading="lazy">
+          </figure>
+          <div class="step-text">
+            <h3>Paperwork becomes steps with dates.</h3>
+            <p>Each step says what it costs, how long it takes and what to bring, with a Listen button for vendors who would rather hear it. Licenses and permits live in one place, with a warning before anything expires.</p>
+          </div>
+        </li>
+        <li class="step">
+          <figure class="step-media">
+            <img src="images/spot/rollout.jpg" alt="Two slides: Partner with the Street Vendor Project, 2,900+ vendor members who already trust them; and three next steps: test with vendors, check Wolof and Bangla by voice, connect proof to city records." width="1920" height="1080" loading="lazy">
+          </figure>
+          <div class="step-text">
+            <h3>Start with people vendors already trust.</h3>
+            <p>SPOT launches through the Street Vendor Project, which already has 2,900 vendor members. They bring the trust, and SPOT carries their help between visits.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 4. 다음 작업으로 -->
+    <nav class="next-case" aria-label="Next project">
+      <p>Next project</p>
+      <a href="echo.html">
+        <span class="next-title">ECHO</span>
+        <img src="images/cards/echo.jpg" alt="" width="1200" height="900" loading="lazy">
+      </a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-name" aria-hidden="true">andrew kim</p>
+    <ul class="footer-links">
+      <li><a href="https://www.linkedin.com/in/seongsikkim">LinkedIn</a></li>
+      <li><a href="#">Instagram</a></li>
+    </ul>
+    <p class="copyright">© 2026 Andrew Kim</p>
+  </footer>
+
+  <!-- 시계 (+ 움직임 줄이기 설정이면 영상 자동재생 멈춤) -->
+  <script src="page.js"></script>
+</body>
+</html>
