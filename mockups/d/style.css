@@ -1,0 +1,131 @@
+/* =========================================================
+   시안 D: 문장형
+   홈 전체가 한 문단. 작업 이름이 곧 링크이자 메뉴.
+   이름에 손이 닿으면 나머지 문장은 흐려지고, 그 이름에만 형광펜이 그어짐.
+   형광펜(SPOT의 Curb Yellow)의 삐뚤한 모양이 이 시안의 유일한 손맛.
+   ========================================================= */
+
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("../../fonts/schibsted-grotesk-var.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --paper: #ffffff;
+  --ink: #000000;
+  --mute: #b0b0b0;
+  --grey: #666666;
+  --rule: #e4e4e4;
+  --marker: #fbc909;                    /* SPOT 'Curb Yellow' */
+  --m: clamp(20px, 3.4vw, 52px);
+  --g: clamp(14px, 1.6vw, 24px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, p, ul, figure { margin: 0; }
+img { display: block; }
+a { color: inherit; }
+::selection { background: var(--marker); color: var(--ink); }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--g);
+  align-items: start;
+  max-width: 1720px;
+  margin-inline: auto;
+  padding: clamp(28px, 4.4vw, 64px) var(--m) 40px;
+}
+
+/* ---------- 문단 ---------- */
+.sentence {
+  grid-column: 1 / 10;
+  grid-row: 1;
+  font-size: clamp(26px, 2.75vw, 46px);
+  font-weight: 500;
+  line-height: 1.17;
+  letter-spacing: -.022em;
+  text-wrap: pretty;
+  transition: color .25s;
+}
+.w {
+  padding: 0 .07em;
+  margin: 0 -.07em;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: .055em;
+  text-underline-offset: .12em;
+  /* 삐뚤한 형광펜: 평소엔 길이 0, 손이 닿으면 왼쪽부터 그어짐 */
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'%3E%3Cpath d='M2 9 C30 4 70 7 110 5 S172 3 198 8 L195 31 C160 36 120 32 84 35 S26 37 4 33 Z' fill='%23fbc909'/%3E%3C/svg%3E") no-repeat 0 58% / 0% 84%;
+  -webkit-box-decoration-break: clone;
+          box-decoration-break: clone;
+  transition: color .25s, background-size .32s cubic-bezier(.3, .7, .2, 1), text-decoration-color .2s;
+}
+.w--plain { text-decoration: none; }
+.w:focus-visible { color: var(--ink); background-size: 100% 84%; text-decoration-color: transparent; }
+@media (hover: hover) {
+  .sentence:has(.w:hover) { color: var(--mute); }
+  .w:hover { color: var(--ink); background-size: 100% 84%; text-decoration-color: transparent; }
+}
+.sentence:has(.w:focus-visible) { color: var(--mute); }
+
+/* ---------- 넓은 화면의 작업 액자 ---------- */
+.frame { grid-column: 10 / -1; grid-row: 1; position: sticky; top: clamp(28px, 4.4vw, 64px); padding-left: var(--g); }
+.frame img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: #f1f1f1; }
+.frame figcaption { margin-top: 10px; font-size: 14px; color: var(--grey); }
+
+/* ---------- 좁은 화면 전용 목록 ---------- */
+.thumbs { display: none; }
+
+/* ---------- 아래쪽 정보 ---------- */
+.facts {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: grid;
+  grid-template-columns: subgrid;
+  margin-top: clamp(80px, 10vw, 160px);
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
+  font-size: 15px;
+  color: var(--grey);
+}
+.facts > div:nth-child(1) { grid-column: 1 / 5; }
+.facts > div:nth-child(2) { grid-column: 5 / 10; }
+.facts > div:nth-child(3) { grid-column: 10 / -1; padding-left: var(--g); }
+.facts h2 { margin-bottom: 6px; font-size: 15px; font-weight: 600; color: var(--ink); }
+.facts p + p { margin-top: 4px; }
+.facts a { text-decoration: underline; text-underline-offset: .2em; }
+.facts a:hover { color: var(--ink); }
+
+/* ---------- 태블릿·모바일 ---------- */
+@media (max-width: 859px) {
+  .sentence { grid-column: 1 / -1; font-size: clamp(25px, 6.4vw, 36px); line-height: 1.2; }
+  .frame { display: none; }
+  .thumbs { display: block; grid-column: 1 / -1; grid-row: 2; margin-top: 64px; }
+  .thumbs h2 { margin-bottom: 16px; font-size: 15px; font-weight: 600; }
+  .thumbs ul { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 12px; padding: 0; list-style: none; }
+  .thumbs a, .thumbs span { display: block; font-size: 15px; font-weight: 500; line-height: 1.3; text-decoration: none; }
+  .thumbs img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: 8px; }
+  .facts { grid-row: 3; row-gap: 28px; }
+  .facts > div:nth-child(n) { grid-column: 1 / -1; padding-left: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sentence, .w { transition: none; }
+}

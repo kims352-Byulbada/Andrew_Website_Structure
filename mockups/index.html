@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>포트폴리오 시안 다섯 가지</title>
+  <meta name="robots" content="noindex">
+  <style>
+    @font-face { font-family: "Archivo"; src: url("../fonts/archivo-var.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+    @font-face { font-family: "Plex KR"; src: url("../fonts/plex-kr-hub-400.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+AC00-D7A3, U+3131-318E; }
+    @font-face { font-family: "Plex KR"; src: url("../fonts/plex-kr-hub-600.woff2") format("woff2"); font-weight: 600; font-display: swap; unicode-range: U+AC00-D7A3, U+3131-318E; }
+
+    :root { --ink: #000; --grey: #666; --rule: #e2e2e2; --m: clamp(20px, 3.4vw, 52px); --g: clamp(14px, 1.6vw, 24px); }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: #fff; font-family: "Archivo", "Plex KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif; font-size: 16px; line-height: 1.6; word-break: keep-all; font-synthesis: none; -webkit-font-smoothing: antialiased; }
+    h1, h2, p, ul { margin: 0; }
+    img { display: block; width: 100%; height: auto; }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+    .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--g); max-width: 1720px; margin-inline: auto; padding-inline: var(--m); }
+
+    .head { padding-top: clamp(40px, 6vw, 88px); padding-bottom: clamp(48px, 6vw, 96px); }
+    .head h1 { grid-column: 1 / 8; font-size: clamp(30px, 3.6vw, 54px); font-weight: 600; line-height: 1.2; letter-spacing: -.02em; }
+    .head .lead { grid-column: 1 / 8; margin-top: 18px; max-width: 36em; font-size: 18px; color: var(--grey); }
+    .head .pick { grid-column: 8 / -1; align-self: end; padding-left: var(--g); border-left: 1px solid var(--rule); font-size: 15px; }
+    .head .pick p + p { margin-top: 6px; }
+    .head .pick strong { font-weight: 600; }
+
+    .option { padding-block: 32px clamp(72px, 8vw, 120px); border-top: 1px solid var(--rule); row-gap: 24px; }
+    .letter { grid-column: 1 / 2; font-size: clamp(48px, 5vw, 84px); font-weight: 800; font-stretch: 115%; line-height: .85; letter-spacing: -.03em; }
+    .title { grid-column: 2 / 5; }
+    .title h2 { font-size: 24px; font-weight: 600; line-height: 1.25; }
+    .title h2 a { text-decoration: none; }
+    .title h2 a:hover { text-decoration: underline; text-underline-offset: .2em; }
+    .title .note { margin-top: 4px; font-size: 14px; color: var(--grey); }
+    .title .open { display: inline-block; margin-top: 14px; font-size: 15px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .25em; }
+    .desc { grid-column: 5 / 10; max-width: 34em; }
+    .desc ul { margin-top: 12px; padding: 0; list-style: none; font-size: 15px; }
+    .desc li { display: grid; grid-template-columns: 5.5em 1fr; gap: 8px; padding: 6px 0; border-top: 1px solid var(--rule); }
+    .desc li span { color: var(--grey); }
+    .shots { grid-column: 1 / -1; display: grid; grid-template-columns: 5fr 5fr 2fr; gap: var(--g); align-items: start; margin-top: 8px; }
+    .shots figure { margin: 0; }
+    .shots img { border: 1px solid var(--rule); }
+    .shots figcaption { margin-top: 8px; font-size: 13px; color: var(--grey); }
+
+    .foot { padding-block: 40px 56px; border-top: 1px solid var(--rule); font-size: 15px; }
+    .foot p { grid-column: 1 / 9; }
+    .foot p + p { margin-top: 6px; color: var(--grey); }
+
+    @media (max-width: 900px) {
+      .head h1, .head .lead, .head .pick { grid-column: 1 / -1; }
+      .head .pick { margin-top: 28px; padding: 16px 0 0; border-left: 0; border-top: 1px solid var(--rule); }
+      .letter { grid-column: 1 / 3; }
+      .title { grid-column: 3 / -1; }
+      .desc { grid-column: 1 / -1; }
+      .shots { grid-template-columns: 1fr 1fr; }
+      .shots figure:nth-child(2) { display: none; }
+      .foot p { grid-column: 1 / -1; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="head grid">
+    <h1>포트폴리오 시안 다섯 가지</h1>
+    <p class="lead">같은 내용(작업 11개, 소개, 연락처)을 형식만 다르게 짰어요. 시안 이름을 누르면 실제로 스크롤하고 눌러 볼 수 있는 페이지가 열립니다. 지금 사이트는 그대로 두었어요.</p>
+    <div class="pick">
+      <p><strong>리크루터가 빨리 훑게</strong> 하려면 E</p>
+      <p><strong>작업을 크게</strong> 보여 주려면 B</p>
+      <p><strong>절제미와 개성의 균형</strong>은 A (처음 추천한 조합)</p>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="option grid" aria-labelledby="t-a">
+      <p class="letter" aria-hidden="true">A</p>
+      <div class="title">
+        <h2 id="t-a"><a href="a/">인덱스형</a></h2>
+        <p class="note">처음 추천한 조합. Archivo, 검정과 흰색에 리소 빨강 하나</p>
+        <a class="open" href="a/">A안 열기</a>
+      </div>
+      <div class="desc">
+        <p>리소로 찍은 듯 살짝 어긋난 큰 이름 하나만 튀고, 나머지는 세로줄 두 개에 맞춘 글자 목록이에요. 목록에 마우스를 올리면 옆 액자에 그 작업이 뜹니다.</p>
+        <ul>
+          <li><span>좋은 점</span>글자가 주인공이고, 다섯 중 가장 절제된 인상</li>
+          <li><span>아쉬운 점</span>이미지는 마우스를 올려야 크게 보여요</li>
+        </ul>
+      </div>
+      <div class="shots">
+        <figure><img src="shots/a-desktop.jpg" alt="A안 첫 화면: 리소로 찍힌 큰 이름 Andrew Kim" width="1080" height="675" loading="lazy"><figcaption>첫 화면</figcaption></figure>
+        <figure><img src="shots/a-in-use.jpg" alt="A안 작업 목록: The Red Cursor에 마우스를 올리자 옆 액자에 조각 사진이 뜸" width="1080" height="675" loading="lazy"><figcaption>작업 목록에 마우스를 올렸을 때</figcaption></figure>
+        <figure><img src="shots/a-mobile.jpg" alt="A안 모바일 첫 화면" width="390" height="844" loading="lazy"><figcaption>모바일</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="option grid" aria-labelledby="t-b">
+      <p class="letter" aria-hidden="true">B</p>
+      <div class="title">
+        <h2 id="t-b"><a href="b/">전시형</a></h2>
+        <p class="note">Zen Kaku Gothic New, 검정 벽에 작업별 어두운 색</p>
+        <a class="open" href="b/">B안 열기</a>
+      </div>
+      <div class="desc">
+        <p>어두운 전시실을 한 칸씩 걷는 구성이에요. 한 화면에 작업 하나, 미술관 벽 라벨 같은 설명, 오른쪽엔 층 안내도. 방에 들어갈 때마다 벽이 그 작업의 색으로 아주 어둡게 물듭니다.</p>
+        <ul>
+          <li><span>좋은 점</span>작업이 가장 크게 보이고 몰입감이 있어요</li>
+          <li><span>아쉬운 점</span>11개를 다 보려면 스크롤이 길어요</li>
+        </ul>
+      </div>
+      <div class="shots">
+        <figure><img src="shots/b-desktop.jpg" alt="B안 첫 화면: 검정 바탕에 Andrew Kim과 오른쪽 작업 안내도" width="1080" height="675" loading="lazy"><figcaption>첫 화면 (입구)</figcaption></figure>
+        <figure><img src="shots/b-in-use.jpg" alt="B안 ECHO 방: 벽이 보라색으로 바뀌고 왼쪽 아래에 설명" width="1080" height="675" loading="lazy"><figcaption>ECHO 방에 들어왔을 때</figcaption></figure>
+        <figure><img src="shots/b-mobile.jpg" alt="B안 모바일 첫 화면" width="390" height="844" loading="lazy"><figcaption>모바일</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="option grid" aria-labelledby="t-c">
+      <p class="letter" aria-hidden="true">C</p>
+      <div class="title">
+        <h2 id="t-c"><a href="c/">도록형</a></h2>
+        <p class="note">Source Serif 4, 흰색에 오방색 청 하나</p>
+        <a class="open" href="c/">C안 열기</a>
+      </div>
+      <div class="desc">
+        <p>왼쪽엔 이름과 목차, 이메일이 고정되어 있고, 오른쪽은 작업이 한 장씩 넘어가는 도록이에요. 지금 보고 있는 작업을 목차의 파란 표시가 따라 내려갑니다.</p>
+        <ul>
+          <li><span>좋은 점</span>어디서든 목차와 이메일이 보이고, 차분하게 읽혀요</li>
+          <li><span>아쉬운 점</span>세리프라 앱·UX 쪽 인상은 조금 약할 수 있어요</li>
+        </ul>
+      </div>
+      <div class="shots">
+        <figure><img src="shots/c-desktop.jpg" alt="C안 첫 화면: 왼쪽 목차와 오른쪽 SPOT 화면" width="1080" height="675" loading="lazy"><figcaption>첫 화면</figcaption></figure>
+        <figure><img src="shots/c-in-use.jpg" alt="C안 스크롤 중: 목차에 The Dream of Obang Color가 파랗게 표시됨" width="1080" height="675" loading="lazy"><figcaption>내려가며 볼 때</figcaption></figure>
+        <figure><img src="shots/c-mobile.jpg" alt="C안 모바일 첫 화면" width="390" height="844" loading="lazy"><figcaption>모바일</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="option grid" aria-labelledby="t-d">
+      <p class="letter" aria-hidden="true">D</p>
+      <div class="title">
+        <h2 id="t-d"><a href="d/">문장형</a></h2>
+        <p class="note">Schibsted Grotesk, 흰색에 SPOT의 Curb Yellow</p>
+        <a class="open" href="d/">D안 열기</a>
+      </div>
+      <div class="desc">
+        <p>홈 전체가 한 문단이에요. 작업 이름이 곧 링크라서, 마우스를 올리면 나머지 문장은 흐려지고 그 이름에만 삐뚤한 노란 형광펜이 그어집니다.</p>
+        <ul>
+          <li><span>좋은 점</span>가장 기억에 남고, 말투로 개성이 드러나요</li>
+          <li><span>아쉬운 점</span>글을 읽어야 작업이 보이고 이미지가 작아요</li>
+        </ul>
+      </div>
+      <div class="shots">
+        <figure><img src="shots/d-desktop.jpg" alt="D안 첫 화면: 큰 글씨의 자기소개 문단" width="1080" height="675" loading="lazy"><figcaption>첫 화면</figcaption></figure>
+        <figure><img src="shots/d-in-use.jpg" alt="D안: The Red Cursor에 노란 형광펜이 그어지고 나머지 문장이 흐려짐" width="1080" height="675" loading="lazy"><figcaption>작업 이름에 마우스를 올렸을 때</figcaption></figure>
+        <figure><img src="shots/d-mobile.jpg" alt="D안 모바일 첫 화면" width="390" height="844" loading="lazy"><figcaption>모바일</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="option grid" aria-labelledby="t-e">
+      <p class="letter" aria-hidden="true">E</p>
+      <div class="title">
+        <h2 id="t-e"><a href="e/">아카이브형</a></h2>
+        <p class="note">IBM Plex Sans, 검정과 흰색만</p>
+        <a class="open" href="e/">E안 열기</a>
+      </div>
+      <div class="desc">
+        <p>첫 화면에 작업 11개가 거의 다 보이는 기록 보관소예요. 인터페이스, 아이덴티티, 인쇄, 오브제, 모션으로 걸러 볼 수 있어요.</p>
+        <ul>
+          <li><span>좋은 점</span>리크루터가 가장 빨리 전체를 파악해요</li>
+          <li><span>아쉬운 점</span>개성은 다섯 중 가장 약해요</li>
+        </ul>
+      </div>
+      <div class="shots">
+        <figure><img src="shots/e-desktop.jpg" alt="E안 첫 화면: 작업 썸네일 격자" width="1080" height="675" loading="lazy"><figcaption>첫 화면</figcaption></figure>
+        <figure><img src="shots/e-in-use.jpg" alt="E안: 인터페이스로 거르자 SPOT, ECHO, Wanja만 남음" width="1080" height="675" loading="lazy"><figcaption>인터페이스로 걸렀을 때</figcaption></figure>
+        <figure><img src="shots/e-mobile.jpg" alt="E안 모바일 첫 화면" width="390" height="844" loading="lazy"><figcaption>모바일</figcaption></figure>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot grid">
+    <p>섞어도 돼요. 예를 들어 A의 이름에 E의 격자처럼요. 고른 안으로 작업, 연락, 상세 페이지까지 전체에 적용할게요.</p>
+    <p><a href="../">지금 사이트로 돌아가기</a></p>
+  </footer>
+
+</body>
+</html>

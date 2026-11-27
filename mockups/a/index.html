@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Andrew Kim, communication designer (mockup A)</title>
+  <meta name="description" content="Andrew Kim designs apps, websites and identities, and studies communication design at Parsons in New York.">
+  <link rel="preload" href="../../fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <!-- JS가 켜져 있을 때만 이름이 '인쇄되는' 등장 모션을 준비 (깜빡임 방지용으로 head에서 먼저 실행) -->
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- 헤더: 이름은 A축(1열), 메뉴는 B축(5열)에 맞춤 -->
+  <header class="top grid">
+    <a class="top-name" href="./">Andrew Kim</a>
+    <nav class="top-nav" aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- 1. 히어로: 검정판과 빨강판이 살짝 어긋나게 찍힌 리소 인쇄 이름. 사이트에서 유일하게 튀는 요소 -->
+    <section class="hero grid">
+      <h1 class="riso" aria-label="Andrew Kim">
+        <span class="plate plate-ink" aria-hidden="true"><span class="l1">Andrew</span><span class="l2">Kim</span></span>
+        <span class="plate plate-red" aria-hidden="true"><span class="l1">Andrew</span><span class="l2">Kim</span></span>
+      </h1>
+      <p class="hero-intro">I design apps, websites and identities, and study communication design at Parsons in New York.</p>
+    </section>
+
+    <!-- 2. 대표작 SPOT: 글은 A축, 이미지는 B축 -->
+    <section class="feature grid" aria-labelledby="feature-title">
+      <div class="feature-text">
+        <h2 class="feature-title" id="feature-title">SPOT</h2>
+        <p class="feature-award">First place, Civic by Design Hackathon 2026</p>
+        <p class="feature-desc">An app that shows New York street vendors their next step, in their language, before the deadline.</p>
+        <p class="feature-tags">Product design, UX/UI, AR</p>
+        <p class="feature-links">
+          <a class="text-link" href="../../spot.html">Read the case study</a>
+          <a class="text-link" href="https://spot-pitch-deck-omega.vercel.app/V3Prototype/app.html">Try the prototype</a>
+        </p>
+      </div>
+      <a class="feature-media" href="../../spot.html" tabindex="-1" aria-hidden="true">
+        <img src="../../images/spot/app-selling.jpg" alt="" width="1920" height="1080">
+      </a>
+    </section>
+
+    <!-- 3. 작업 목록: 글자가 주인공. 오른쪽 고정 액자에 마우스/포커스가 닿은 작업 이미지가 바뀌어 나옴 -->
+    <section class="work grid" id="work" aria-labelledby="work-title">
+      <h2 class="sec-title" id="work-title">Work <span lang="ko">작업</span></h2>
+      <p class="sec-note">Eleven projects. The first seven open as case studies.</p>
+
+      <ul class="index">
+        <li>
+          <a class="row" href="../../spot.html" data-peek="../../images/cards/spot-clean.jpg">
+            <span class="row-title">SPOT</span>
+            <span class="row-kind">Hackathon, first place</span>
+            <span class="row-desc">An app that helps New York street food vendors get legal and stay legal.</span>
+            <span class="row-tags">Product design, UX/UI, AR</span>
+            <img class="row-thumb" src="../../images/cards/spot-clean.jpg" alt="" width="1200" height="900" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a class="row" href="../../echo.html" data-peek="../../images/cards/echo.jpg">
+            <span class="row-title">ECHO</span>
+            <span class="row-kind">Competition entry</span>
+            <span class="row-desc">A service that tells New Yorkers what happened after they report noise.</span>
+            <span class="row-tags">Service design, UX/UI, Brand</span>
+            <img class="row-thumb" src="../../images/cards/echo.jpg" alt="" width="1200" height="900" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a class="row" href="../../neuro-sip.html" data-peek="../../images/cards/neuro-sip.jpg">
+            <span class="row-title">NEURO SIP</span>
+            <span class="row-kind">Personal project</span>
+            <span class="row-desc">A fictional drink that records, deletes or rewrites memories.</span>
+            <span class="row-tags">Packaging, Brand identity</span>
+            <img class="row-thumb" src="../../images/cards/neuro-sip.jpg" alt="" width="1200" height="900" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a class="row" href="../../red-cursor.html" data-peek="../../images/cards/red-cursor.jpg">
+            <span class="row-title">The Red Cursor</span>
+            <span class="row-kind">Personal project</span>
+            <span class="row-desc">A life-size pixel cursor built as a sculpture.</span>
+            <span class="row-tags">Sculpture, Video prop</span>
+            <img class="row-thumb" src="../../images/cards/red-cursor.jpg" alt="" width="1200" height="900" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a class="row" href="../../last-remedy.html" data-peek="../../images/cards/last-remedy.jpg">
+            <span class="row-title">The Last Remedy</span>
+            <span class="row-kind">Personal project</span>
+            <span class="row-desc">A co-op plague survival board game.</span>
+            <span class="row-tags">Board game, Illustration, 3D printing</span>
+            <img class="row-thumb" src="../../images/cards/last-remedy.jpg" alt="" width="1200" height="900" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a class="row" href="../../obang.html" data-peek="../../images/cards/obang.jpg">
+            <span class="row-title">The Dream of Obang Color</span>
+            <span class="row-kind">Personal project</span>
+            <span class="row-desc">An accordion book in the five traditional Korean colors.</span>
+            <span class="row-tags">Editorial, Typography</span>
+            <img class="row-thumb" src="../../images/cards/obang.jpg" alt="" width="1200" height="900" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a class="row" href="../../glazed-morphology.html" data-peek="../../images/cards/glazed-morphology.jpg">
+            <span class="row-title">Glazed Morphology</span>
+            <span class="row-kind">Competition entry</span>
+            <span class="row-desc">A 15-second film where a full stop turns into a glazed specimen.</span>
+            <span class="row-tags">Motion, Vertical film</span>
+            <img class="row-thumb" src="../../images/cards/glazed-morphology.jpg" alt="" width="1200" height="900" loading="lazy">
+          </a>
+        </li>
+        <!-- 상세 페이지가 없는 작업: 링크 없이 목록에만 -->
+        <li>
+          <div class="row is-static" data-peek="../../images/cards/wanja.jpg">
+            <span class="row-title">Wanja</span>
+            <span class="row-kind">Personal project</span>
+            <span class="row-desc">A mobile app interface that pairs a minimal layout with East Asian brush-pen lines, built into a working prototype.</span>
+            <span class="row-tags">UI design, Prototype</span>
+            <img class="row-thumb" src="../../images/cards/wanja.jpg" alt="" width="1200" height="900" loading="lazy">
+          </div>
+        </li>
+        <li>
+          <div class="row is-static" data-peek="../../images/cards/national-museum.jpg">
+            <span class="row-title">National Museum of Korea</span>
+            <span class="row-kind">Concept project</span>
+            <span class="row-desc">An identity concept that adds a calligraphic dry-brush stroke to the museum’s modern logo.</span>
+            <span class="row-tags">Brand identity, Guidelines</span>
+            <img class="row-thumb" src="../../images/cards/national-museum.jpg" alt="" width="1200" height="900" loading="lazy">
+          </div>
+        </li>
+        <li>
+          <div class="row is-static" data-peek="../../images/cards/staedtler.jpg">
+            <span class="row-title">STAEDTLER</span>
+            <span class="row-kind">Concept project</span>
+            <span class="row-desc">A poster series that brings back the feel of pencil on paper with graphite drawings and original copy.</span>
+            <span class="row-tags">Poster, Drawing</span>
+            <img class="row-thumb" src="../../images/cards/staedtler.jpg" alt="" width="1200" height="900" loading="lazy">
+          </div>
+        </li>
+        <li>
+          <div class="row is-static" data-peek="../../images/cards/before-beyond.jpg">
+            <span class="row-title">Before &amp; Beyond</span>
+            <span class="row-kind">Personal project</span>
+            <span class="row-desc">A silkscreen album cover, CD and tote about adaptability, with tennis balls as one form changed by different places.</span>
+            <span class="row-tags">Silkscreen, Packaging</span>
+            <img class="row-thumb" src="../../images/cards/before-beyond.jpg" alt="" width="1200" height="900" loading="lazy">
+          </div>
+        </li>
+      </ul>
+
+      <!-- 목록 옆 고정 액자 (넓은 화면에서만 보임) -->
+      <figure class="peek" aria-hidden="true">
+        <img src="../../images/cards/spot-clean.jpg" alt="" width="1200" height="900">
+      </figure>
+    </section>
+
+    <!-- 4. 소개 -->
+    <section class="about grid" id="about" aria-labelledby="about-title">
+      <h2 class="sec-title" id="about-title">About <span lang="ko">소개</span></h2>
+      <div class="about-body">
+        <p class="lead">Before design school I served in the Korean army. Now I’m focused on interaction, typography and the web.</p>
+
+        <h3>What I do</h3>
+        <dl class="pairs">
+          <div><dt>Interaction &amp; UI</dt><dd>Interface design, wireframing, user flows, prototyping</dd></div>
+          <div><dt>Websites</dt><dd>Web design, HTML and CSS, JavaScript, responsive layout</dd></div>
+          <div><dt>Type &amp; identity</dt><dd>Typography, visual identity, motion, video</dd></div>
+        </dl>
+
+        <h3>Experience</h3>
+        <dl class="pairs pairs--dated">
+          <div><dt>Parsons School of Design</dt><dd>BFA Communication Design</dd><dd class="when">2026–2029</dd></div>
+          <div><dt>Republic of Korea Army</dt><dd>Military service</dd><dd class="when">2023–2025</dd></div>
+        </dl>
+
+        <h3>Recognition</h3>
+        <dl class="pairs pairs--dated">
+          <div><dt>Civic by Design Hackathon</dt><dd>First place with Team 10</dd><dd class="when">2026</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 5. 연락 -->
+    <section class="contact grid" id="contact" aria-labelledby="contact-title">
+      <h2 class="sec-title" id="contact-title">Contact <span lang="ko">연락</span></h2>
+      <div class="contact-body">
+        <p>For internships, projects or just a hello, email is the fastest way to reach me.</p>
+        <a class="contact-email" href="mailto:kims352@newschool.edu">kims352@newschool.edu</a>
+        <p class="contact-links"><a class="text-link" href="https://www.linkedin.com/in/seongsikkim">LinkedIn</a></p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot grid">
+    <p class="foot-copy">© 2026 Andrew Kim</p>
+    <p class="foot-type">Set in Archivo, with IBM Plex Sans KR for Korean. Mockup A, <a class="text-link" href="../">see all five</a>.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

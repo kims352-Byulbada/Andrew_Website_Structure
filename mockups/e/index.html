@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Andrew Kim, archive of work (mockup E)</title>
+  <meta name="description" content="Andrew Kim, communication designer at Parsons in New York. Eleven works, filterable by discipline.">
+  <link rel="preload" href="../../fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 시안 E: 아카이브형. 첫 화면에 모든 작업, 분야별로 걸러 보기 -->
+  <header class="head grid">
+    <h1 class="name"><a href="./">Andrew Kim</a></h1>
+    <p class="intro">I design apps, websites and identities, and study communication design at Parsons in New York.</p>
+    <p class="reach">
+      <a href="mailto:kims352@newschool.edu">kims352@newschool.edu</a>
+      <a href="https://www.linkedin.com/in/seongsikkim">LinkedIn</a>
+      <a href="#about">About</a>
+    </p>
+  </header>
+
+  <main class="grid" id="work">
+    <h2 class="visually-hidden">Work</h2>
+
+    <div class="filters" role="group" aria-label="Filter by discipline">
+      <button type="button" data-filter="all" aria-pressed="true">All <span class="n">11</span></button>
+      <button type="button" data-filter="interfaces" aria-pressed="false">Interfaces <span class="n">3</span></button>
+      <button type="button" data-filter="identity" aria-pressed="false">Identity and packaging <span class="n">4</span></button>
+      <button type="button" data-filter="print" aria-pressed="false">Print and type <span class="n">3</span></button>
+      <button type="button" data-filter="objects" aria-pressed="false">Objects and games <span class="n">2</span></button>
+      <button type="button" data-filter="motion" aria-pressed="false">Motion <span class="n">1</span></button>
+    </div>
+    <p class="status" aria-live="polite">Showing all 11 works</p>
+
+    <ul class="tiles">
+      <li class="tile" data-cats="interfaces" style="view-transition-name: t-spot">
+        <a href="../../spot.html">
+          <img src="../../images/cards/spot-clean.jpg" alt="" width="1200" height="900">
+          <span class="tile-title">SPOT</span>
+          <span class="tile-kind">Hackathon, first place</span>
+          <span class="tile-tags">Product design, UX/UI, AR</span>
+        </a>
+      </li>
+      <li class="tile" data-cats="interfaces identity" style="view-transition-name: t-echo">
+        <a href="../../echo.html">
+          <img src="../../images/cards/echo.jpg" alt="" width="1200" height="900">
+          <span class="tile-title">ECHO</span>
+          <span class="tile-kind">Competition entry</span>
+          <span class="tile-tags">Service design, UX/UI, Brand</span>
+        </a>
+      </li>
+      <li class="tile" data-cats="identity" style="view-transition-name: t-neuro-sip">
+        <a href="../../neuro-sip.html">
+          <img src="../../images/cards/neuro-sip.jpg" alt="" width="1200" height="900">
+          <span class="tile-title">NEURO SIP</span>
+          <span class="tile-kind">Personal project</span>
+          <span class="tile-tags">Packaging, Brand identity</span>
+        </a>
+      </li>
+      <li class="tile" data-cats="objects" style="view-transition-name: t-red-cursor">
+        <a href="../../red-cursor.html">
+          <img src="../../images/cards/red-cursor.jpg" alt="" width="1200" height="900">
+          <span class="tile-title">The Red Cursor</span>
+          <span class="tile-kind">Personal project</span>
+          <span class="tile-tags">Sculpture, Video prop</span>
+        </a>
+      </li>
+      <li class="tile" data-cats="objects" style="view-transition-name: t-last-remedy">
+        <a href="../../last-remedy.html">
+          <img src="../../images/cards/last-remedy.jpg" alt="" width="1200" height="900" loading="lazy">
+          <span class="tile-title">The Last Remedy</span>
+          <span class="tile-kind">Personal project</span>
+          <span class="tile-tags">Board game, Illustration, 3D printing</span>
+        </a>
+      </li>
+      <li class="tile" data-cats="print" style="view-transition-name: t-obang">
+        <a href="../../obang.html">
+          <img src="../../images/cards/obang.jpg" alt="" width="1200" height="900" loading="lazy">
+          <span class="tile-title">The Dream of Obang Color</span>
+          <span class="tile-kind">Personal project</span>
+          <span class="tile-tags">Editorial, Typography</span>
+        </a>
+      </li>
+      <li class="tile" data-cats="motion" style="view-transition-name: t-glazed">
+        <a href="../../glazed-morphology.html">
+          <img src="../../images/cards/glazed-morphology.jpg" alt="" width="1200" height="900" loading="lazy">
+          <span class="tile-title">Glazed Morphology</span>
+          <span class="tile-kind">Competition entry</span>
+          <span class="tile-tags">Motion, Vertical film</span>
+        </a>
+      </li>
+      <li class="tile" data-cats="interfaces" style="view-transition-name: t-wanja">
+        <div>
+          <img src="../../images/cards/wanja.jpg" alt="The Wanja log-in screen on a phone." width="1200" height="900" loading="lazy">
+          <span class="tile-title">Wanja</span>
+          <span class="tile-kind">Personal project</span>
+          <span class="tile-tags">UI design, Prototype</span>
+        </div>
+      </li>
+      <li class="tile" data-cats="identity" style="view-transition-name: t-nmk">
+        <div>
+          <img src="../../images/cards/national-museum.jpg" alt="National Museum of Korea logo in white with a dry-brush stroke, on black." width="1200" height="900" loading="lazy">
+          <span class="tile-title">National Museum of Korea</span>
+          <span class="tile-kind">Concept project</span>
+          <span class="tile-tags">Brand identity, Guidelines</span>
+        </div>
+      </li>
+      <li class="tile" data-cats="print" style="view-transition-name: t-staedtler">
+        <div>
+          <img src="../../images/cards/staedtler.jpg" alt="Two STAEDTLER posters: a graphite portrait of a boy and a row of pencils." width="1200" height="900" loading="lazy">
+          <span class="tile-title">STAEDTLER</span>
+          <span class="tile-kind">Concept project</span>
+          <span class="tile-tags">Poster, Drawing</span>
+        </div>
+      </li>
+      <li class="tile" data-cats="print identity" style="view-transition-name: t-before-beyond">
+        <div>
+          <img src="../../images/cards/before-beyond.jpg" alt="Before &amp; Beyond tote bag and CDs." width="1200" height="900" loading="lazy">
+          <span class="tile-title">Before &amp; Beyond</span>
+          <span class="tile-kind">Personal project</span>
+          <span class="tile-tags">Silkscreen, Packaging</span>
+        </div>
+      </li>
+    </ul>
+  </main>
+
+  <section class="about grid" id="about" aria-labelledby="about-title">
+    <h2 class="about-title" id="about-title">About</h2>
+    <p class="about-lead">Before design school I served in the Korean army. Now I’m focused on interaction, typography and the web.</p>
+    <dl class="about-facts">
+      <div><dt>Education</dt><dd>Parsons School of Design, BFA Communication Design, 2026–2029</dd></div>
+      <div><dt>Service</dt><dd>Republic of Korea Army, 2023–2025</dd></div>
+      <div><dt>Recognition</dt><dd>Civic by Design Hackathon, first place with Team 10, 2026</dd></div>
+      <div><dt>Contact</dt><dd><a href="mailto:kims352@newschool.edu">kims352@newschool.edu</a></dd></div>
+    </dl>
+  </section>
+
+  <footer class="foot grid">
+    <p>© 2026 Andrew Kim. Set in IBM Plex Sans. Mockup E, <a href="../">see all five</a>.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

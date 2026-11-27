@@ -1,0 +1,152 @@
+/* =========================================================
+   시안 B: 전시형
+   어두운 전시실을 한 칸씩 걷는 구성. 한 화면에 작업 하나.
+   방(섹션)에 들어갈 때마다 벽 색이 그 작업의 색으로 아주 어둡게 물듦.
+   설명은 미술관 벽 라벨처럼 작품 왼쪽 아래에, 안내도는 오른쪽에 고정.
+   ========================================================= */
+
+@font-face { font-family: "Zen Kaku Gothic New"; src: url("../../fonts/zen-kaku-gothic-new-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Zen Kaku Gothic New"; src: url("../../fonts/zen-kaku-gothic-new-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Zen Kaku Gothic New"; src: url("../../fonts/zen-kaku-gothic-new-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+:root {
+  --wall: #000000;
+  --text: #ffffff;
+  --dim: #a6a6a6;
+  --faint: rgba(255, 255, 255, .52);
+  --line: rgba(255, 255, 255, .2);
+  --m: clamp(20px, 3.4vw, 52px);
+  --label-w: clamp(230px, 22vw, 340px);
+  --guide-w: clamp(150px, 13vw, 210px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-snap-type: y proximity; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--wall);
+  color: var(--text);
+  font-family: "Zen Kaku Gothic New", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color .9s ease;
+}
+h1, h2, p, dl, dd, figure, ul { margin: 0; }
+img { display: block; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; }
+
+.skip { position: absolute; left: var(--m); top: -100px; z-index: 10; padding: 8px 12px; background: var(--text); color: #000; }
+.skip:focus { top: 12px; }
+
+/* 고정 요소: 이름(왼쪽 위)과 안내도(오른쪽) */
+.mast { position: fixed; z-index: 5; top: 0; left: 0; padding: 26px var(--m); font-size: 15px; font-weight: 700; }
+.mast a { text-decoration: none; }
+
+.guide {
+  position: fixed;
+  z-index: 5;
+  top: 50%;
+  right: var(--m);
+  width: var(--guide-w);
+  transform: translateY(-50%);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.guide ul { padding: 0; list-style: none; }
+.guide li + li { margin-top: 7px; }
+.guide a { color: var(--faint); text-decoration: none; transition: color .3s; }
+.guide a:hover, .guide a[aria-current="true"] { color: var(--text); }
+.guide .guide-info { margin-top: 26px; }
+
+/* 방 하나 = 화면 하나 */
+.room {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: var(--m) var(--label-w) minmax(0, 1fr) calc(var(--guide-w) + var(--m) + 40px);
+  grid-template-rows: 96px minmax(0, 1fr) 84px;
+  scroll-snap-align: start;
+}
+
+/* 작품: 모든 작품의 아랫선과 왼쪽 선을 맞춰 걸어 둠 */
+.work { position: relative; grid-column: 3; grid-row: 2; }
+.work img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: left bottom;
+}
+
+/* 벽 라벨 */
+.label { grid-column: 2; grid-row: 2; align-self: end; padding-right: 40px; }
+.label h2 { font-size: clamp(24px, 2.1vw, 31px); font-weight: 700; line-height: 1.2; }
+.label-kind { margin-top: 6px; font-size: 13px; color: var(--dim); }
+.label-desc { margin-top: 18px; max-width: 24em; }
+.label-tags { margin-top: 10px; font-size: 13px; color: var(--dim); }
+.label-link {
+  display: inline-block;
+  margin-top: 18px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .32em;
+}
+.label-link:hover { text-decoration-thickness: 2px; }
+
+/* 입구 */
+.entrance { grid-column: 2 / 4; grid-row: 2; align-self: end; }
+.entrance h1 { font-size: clamp(56px, 8.6vw, 140px); font-weight: 700; line-height: 1; letter-spacing: -.012em; }
+.entrance-sub { margin-top: 20px; font-size: clamp(20px, 2.1vw, 30px); line-height: 1.3; color: var(--dim); }
+.entrance-note { margin-top: 48px; max-width: 32em; color: var(--dim); }
+
+/* 안내 데스크: 소개와 연락 */
+.room--info { grid-template-rows: 96px auto auto minmax(84px, 1fr); }
+.info-head { grid-column: 2; font-size: clamp(24px, 2.1vw, 31px); font-weight: 700; line-height: 1.2; }
+.info-head--about, .info-body--about { grid-row: 2; }
+.info-head--contact, .info-body--contact { grid-row: 3; margin-top: 96px; }
+.info-body { grid-column: 3; max-width: 40em; }
+.info-lead { font-size: clamp(18px, 1.55vw, 22px); line-height: 1.6; }
+.info-list { margin-top: 40px; }
+.info-list div { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); }
+.info-list div:last-child { border-bottom: 1px solid var(--line); }
+.info-list dd { color: var(--dim); }
+.info-email {
+  display: inline-block;
+  margin-top: 18px;
+  font-size: min(clamp(26px, 3.4vw, 50px), calc((100vw - 2 * var(--m)) / 11.2));
+  font-weight: 700;
+  line-height: 1.15;
+  text-decoration: underline;
+  text-decoration-thickness: .05em;
+  text-underline-offset: .16em;
+}
+.info-links { margin-top: 18px; }
+.info-foot { margin-top: 96px; font-size: 13px; color: var(--dim); }
+
+/* 태블릿·모바일: 고정 화면을 풀고 위에서 아래로 */
+@media (max-width: 860px) {
+  html { scroll-snap-type: none; }
+  .guide { display: none; }
+  .mast { position: absolute; }
+  .room { display: block; min-height: 0; padding: 48px var(--m) 72px; }
+  .room--entrance { display: flex; align-items: flex-end; min-height: 92svh; padding-bottom: 56px; }
+  .work img { position: static; width: 100%; height: auto; max-height: 76svh; }
+  .work { margin-bottom: 22px; }
+  .label { padding-right: 0; }
+  .info-body { margin-top: 20px; }
+  .info-head--contact { margin-top: 72px; }
+  .info-body--contact { margin-top: 20px; }
+}
+@media (max-width: 520px) {
+  .info-list div { grid-template-columns: 1fr; gap: 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  body, .guide a { transition: none; }
+}
