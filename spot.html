@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SPOT — Andrew Kim</title>
-  <meta name="description" content="SPOT: an app that helps New York street food vendors get legal and stay legal. First place, Civic by Design Hackathon 2026.">
+  <meta name="description" content="SPOT: from the waitlist to a legal cart. An app for New York street vendors. First place, Civic by Design Hackathon 2026.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -24,88 +24,202 @@
   </header>
 
   <main id="main">
-    <!-- 1. 제목 + 한 줄 소개 + 대표 이미지 -->
+    <!-- 1. 제목 + 한 줄 소개 + 대표 이미지 (피치덱 타이틀) -->
     <section class="case-hero">
       <p class="case-type">Hackathon, first place, Civic by Design 2026</p>
       <h1>SPOT</h1>
-      <p class="case-lede">An app that helps New York street food vendors get legal and stay legal, from the first license to the curb they park on.</p>
-      <img class="case-cover" src="images/spot/cover.jpg" alt="The SPOT logo, a yellow wordmark on a grainy black block, beside two phone screens that measure a food cart on the street and tell the vendor to move back 2 feet." width="1920" height="1080">
+      <p class="case-lede">From the waitlist to a legal cart. An app that shows New York street vendors their next step, in their language, before the deadline.</p>
+      <img class="case-cover" src="images/spot/cover.jpg" alt="Pitch deck title: the SPOT logo, a yellow wordmark on a black block with camera corners, the line From the waitlist to a legal cart, and photos of New York street vendors around it." width="1432" height="805">
     </section>
 
     <!-- 2. 이야기 + 스펙 시트 -->
     <section class="case-section">
       <h2 class="case-label">Overview</h2>
       <div class="case-story">
-        <p>Getting a food cart permit in New York means dealing with about five offices, a years-long waitlist and a single letter in the mail with a 90-day deadline. By April 2025, 823 people held the license, but only 382 had a permit. The city says it doesn’t know why.</p>
-        <p>Over two days at Parsons, our team started from food trucks and looked for where vendors and the city lose each other. We interviewed vendors on the street. Most don’t speak English as a first language, and one ticket can cost them a day of work.</p>
-        <p>SPOT turns the paperwork into steps with dates, read out loud in the vendor’s language. Before opening, the vendor points the camera at the cart and the curb, and the app checks the city’s rules before an inspector does.</p>
-        <p>Team 10 won first place.</p>
+        <p>New York has about 23,000 street vendors, and more than half speak limited English. To sell legally they deal with six or more city agencies, and the license that costs about $200 from the city goes for $18,000 to $25,000 on the black market.</p>
+        <p>Over two days at Parsons, our team interviewed vendors on the street and dug into NYC Open Data. Since 2022 the city has written 83,112 vending tickets, worth $18.3 million in fines.</p>
+        <p>SPOT gives every license holder one place to see their next step, with the city’s rules checked by camera before an inspector does. Team 10 won first place.</p>
       </div>
       <aside class="spec" aria-label="Project details">
         <dl>
           <div><dt>Year</dt><dd>2026</dd></div>
           <div><dt>Event</dt><dd>Civic by Design Hackathon, AIGA × Designpreneurs, Parsons</dd></div>
           <div><dt>Result</dt><dd>First place</dd></div>
-          <div><dt>Team</dt><dd>Team 10</dd></div>
-          <div><dt>My part</dt><dd>Vendor interviews, the cart checklist, the AR camera check</dd></div>
-          <div><dt>Tools</dt><dd>Figma, FigJam</dd></div>
+          <div><dt>Team</dt><dd>Team 10: Jennifer, Naomi, Seongsik, Sophia</dd></div>
+          <div><dt>My part</dt><dd>Vendor interviews, the cart checklist, the camera check, visual directions and the logo</dd></div>
+          <div><dt>Tools</dt><dd>Figma, FigJam, HTML prototype</dd></div>
         </dl>
+        <p class="spec-links">
+          <a class="button" href="https://spot-pitch-deck-omega.vercel.app/PitchDeck/">View the pitch deck</a>
+        </p>
       </aside>
     </section>
 
-    <!-- 3. 과정 -->
+    <!-- 3. 리서치 -->
     <section class="case-section">
-      <h2 class="case-label">The app</h2>
+      <h2 class="case-label">What we learned</h2>
       <ol class="steps steps--numbered">
         <li class="step">
           <figure class="step-media">
-            <img src="images/spot/problem.jpg" alt="A yellow Mobile Food Vendor permit decal with a large blue A grade, permit number FV 14076 and rows of punched dates." width="1920" height="1080" loading="lazy">
+            <img src="images/spot/interviews.jpg" alt="Slide: Real interviews, real users, with photos of a halal cart at night, a vendor at his cart and a plate of chicken over rice." width="1432" height="805" loading="lazy">
           </figure>
           <div class="step-text">
-            <h3>One letter, one deadline.</h3>
-            <p>This decal is what every legal cart has to show. Behind it sit a license, a permit, a food safety course, a tax certificate and a commissary, each from a different office, and nobody tells you which to start first.</p>
+            <h3>We talked to vendors first.</h3>
+            <p>We went out to carts and asked vendors how they got their license, what gets them ticketed and what they wish the city told them.</p>
           </div>
         </li>
         <li class="step">
           <figure class="step-media">
-            <img src="images/spot/checklist.jpg" alt="Two phone screens. Check my cart: buttons to scan the spot or the cart and a list of last check items. Map: Midtown blocks colored by where vending is allowed." width="1920" height="1080" loading="lazy">
+            <img src="images/spot/research.jpg" alt="Slide: 23,000 street vendors in NYC, 55% speak limited English, and 6 or more city agencies involved in applications and complaints, each drawn in dots." width="1432" height="805" loading="lazy">
           </figure>
           <div class="step-text">
-            <h3>A checklist that doesn’t feel like one.</h3>
-            <p>I redesigned the city’s paper Food Vendor Checklist. Instead of a form, the vendor gets one line: what to fix before selling today. The map shows which blocks are open right now.</p>
+            <h3>Too many offices, not enough English.</h3>
+            <p>Health, Consumer Protection, Sanitation, Police, the ticket court and Small Business Services all touch the same vendor, and none of them talks to the others.</p>
+          </div>
+        </li>
+        <li class="step">
+          <figure class="step-media step-media--pair">
+            <img src="images/spot/price.jpg" alt="Slide: a small black square for the $200 government license next to a large yellow square for the $18k to $25k black market price, with the quote I waited 8 years." width="1432" height="805" loading="lazy">
+            <img src="images/spot/fines.jpg" alt="Slide: 83,112 vending tickets since 2022 in a treemap: 36% NYPD, 34% Health Department, 19% Sanitation, 8% Parks, 3% DCWP." width="1432" height="805" loading="lazy">
+          </figure>
+          <div class="step-text">
+            <h3>“I waited 8 years.”</h3>
+            <p>The waitlist is so long that vendors rent permits on the black market for up to 100 times the city price. Then the tickets come from five different agencies.</p>
           </div>
         </li>
         <li class="step">
           <figure class="step-media">
-            <img src="images/spot/camera.jpg" alt="Four phone screens of the camera check: scanning the curb, measuring the cart, a red zone showing the cart is 2 feet too close to the crosswalk, and a blue line showing you can vend here." width="1920" height="1080" loading="lazy">
+            <img src="images/spot/statement.jpg" alt="Slide: Vendors can't see their next step, in their language, before the deadline. How might we get every license holder to a legal cart?" width="1432" height="805" loading="lazy">
           </figure>
           <div class="step-text">
-            <h3>Point the camera at the cart.</h3>
-            <p>The camera finds the curb, measures the cart and draws the rules into the street. If the cart sits 8 feet from a crosswalk instead of 10, a red zone shows exactly how far to roll it back.</p>
-          </div>
-        </li>
-        <li class="step">
-          <figure class="step-media">
-            <img src="images/spot/paperwork.jpg" alt="Three screens: the Food Safety Course step with cost, length and languages; the Supervisory license step due January 31; and a wallet of permits and licenses with renewal dates." width="1920" height="1080" loading="lazy">
-          </figure>
-          <div class="step-text">
-            <h3>Paperwork becomes steps with dates.</h3>
-            <p>Each step says what it costs, how long it takes and what to bring, with a Listen button for vendors who would rather hear it. Licenses and permits live in one place, with a warning before anything expires.</p>
-          </div>
-        </li>
-        <li class="step">
-          <figure class="step-media">
-            <img src="images/spot/rollout.jpg" alt="Two slides: Partner with the Street Vendor Project, 2,900+ vendor members who already trust them; and three next steps: test with vendors, check Wolof and Bangla by voice, connect proof to city records." width="1920" height="1080" loading="lazy">
-          </figure>
-          <div class="step-text">
-            <h3>Start with people vendors already trust.</h3>
-            <p>SPOT launches through the Street Vendor Project, which already has 2,900 vendor members. They bring the trust, and SPOT carries their help between visits.</p>
+            <h3>The problem in one line.</h3>
+            <p>Vendors can’t see their next step, in their language, before the deadline. So we asked how to get every license holder to a legal cart.</p>
           </div>
         </li>
       </ol>
     </section>
 
-    <!-- 4. 다음 작업으로 -->
+    <!-- 4. 앱 -->
+    <section class="case-section">
+      <h2 class="case-label">The app</h2>
+      <ol class="steps steps--numbered">
+        <li class="step">
+          <figure class="step-media">
+            <img src="images/spot/app-new.jpg" alt="Three screens: Which sounds like you, with I'm new to vending selected; the Permits list starting with the Food Safety Course; and the course page with cost, length, languages and a checklist." width="1920" height="1080" loading="lazy">
+          </figure>
+          <div class="step-text">
+            <h3>Start from where you are.</h3>
+            <p>A new vendor gets the path from license to permit as six steps, each with what it costs, how long it takes and what to bring. The app never asks about immigration status.</p>
+          </div>
+        </li>
+        <li class="step">
+          <figure class="step-media">
+            <img src="images/spot/app-selling.jpg" alt="Three screens: Home with Ready to open and a Renew your cart permit card; Permits and licenses with renewal dates; and a map of Midtown colored by where vending is allowed." width="1920" height="1080" loading="lazy">
+          </figure>
+          <div class="step-text">
+            <h3>Every permit in one place.</h3>
+            <p>A vendor who is already selling sees what to renew next, every permit with its date, and a map of the blocks where they can sell right now.</p>
+          </div>
+        </li>
+        <li class="step">
+          <figure class="step-media">
+            <img src="images/spot/app-check.jpg" alt="Three screens: Check my cart with one thing to check before selling; the camera measuring a food cart at 9 feet 6 by 4 feet 8; and a red zone telling the vendor to move back 2 feet from the crosswalk." width="1920" height="1080" loading="lazy">
+          </figure>
+          <div class="step-text">
+            <h3>Check the cart before an inspector does.</h3>
+            <p>My part. I turned the city’s paper Food Vendor Checklist into one line: what to fix before selling today. Point the camera at the cart and it measures the size and the gap to the curb, then shows exactly how far to roll it back.</p>
+          </div>
+        </li>
+        <li class="step">
+          <figure class="step-media">
+            <img src="images/spot/app-spot.jpg" alt="Three screens: the camera scanning a curb, a blue line marking You can vend here with the rules for that block, and the language picker set to Español." width="1920" height="1080" loading="lazy">
+          </figure>
+          <div class="step-text">
+            <h3>Scan the spot, in any language.</h3>
+            <p>The same camera reads the curb and lists the rules for that block. Every screen works in the vendor’s language, from Spanish and Chinese to Bengali.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 5. 도시 쪽 -->
+    <section class="case-section">
+      <h2 class="case-label">For the city</h2>
+      <ol class="steps steps--numbered">
+        <li class="step">
+          <figure class="step-media">
+            <img src="images/spot/data.jpg" alt="Slide: The city sees where vendors get stuck, with a bar chart of vendors at each step, dropping sharply at the cart permit." width="1432" height="805" loading="lazy">
+          </figure>
+          <div class="step-text">
+            <h3>The city sees where vendors get stuck.</h3>
+            <p>Anonymous counts show where people drop off, what they ask for help with and which languages they need. None of it is ever used for enforcement.</p>
+          </div>
+        </li>
+        <li class="step">
+          <figure class="step-media">
+            <img src="images/spot/qr.jpg" alt="Slide: A QR code on every city letter, drawn as a hand-inked letter with a QR code over a yellow halftone circle." width="1432" height="805" loading="lazy">
+          </figure>
+          <div class="step-text">
+            <h3>A QR code on every city letter.</h3>
+            <p>Every vendor already gets letters from the city. Scan one and SPOT opens on that step. The Street Vendor Project signs vendors up at drop-in hours.</p>
+          </div>
+        </li>
+        <li class="step">
+          <figure class="step-media">
+            <img src="images/spot/scale.jpg" alt="Slide: This is bigger than 23,000 street vendors. A pilot could expand to 183,000 small businesses, about 250 licenses and permits and about 15 city agencies." width="1432" height="805" loading="lazy">
+          </figure>
+          <div class="step-text">
+            <h3>Bigger than street vendors.</h3>
+            <p>If the pilot works, the same steps could serve 183,000 small businesses across about 250 licenses and permits.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 6. 내 시안 -->
+    <section class="case-section">
+      <h2 class="case-label">Explorations</h2>
+      <ol class="steps">
+        <li class="step">
+          <figure class="step-media">
+            <img src="images/spot/directions.jpg" alt="Three rows of nine phone screens each, the same camera check flow in three looks: Curb Yellow, Taxi Night and Riso Print." width="1920" height="1258" loading="lazy">
+          </figure>
+          <div class="step-text">
+            <h3>20 directions for one flow.</h3>
+            <p>Before we picked a look, I designed the camera check flow in 20 visual directions, each named after something on a New York street: curb paint, taxis, riso prints, bodega awnings. These are three of them.</p>
+          </div>
+        </li>
+        <li class="step">
+          <figure class="step-media">
+            <img src="images/spot/logo-sheet.jpg" alt="A sheet of 20 SPOT logos, each with its own icon, color and name, from Curb Yellow and Express Blue to Taxi Night and Fresh Mint." width="1920" height="920" loading="lazy">
+          </figure>
+          <div class="step-text">
+            <h3>A logo for each direction.</h3>
+            <p>Each direction got its own wordmark and app icon, so the team could compare them side by side.</p>
+          </div>
+        </li>
+        <li class="step">
+          <figure class="step-media">
+            <img src="images/spot/riso.jpg" alt="A grid of SPOT logos in two riso inks each, with the word slightly off register over a colored block." width="1920" height="1262" loading="lazy">
+          </figure>
+          <div class="step-text">
+            <h3>Riso tests for the final logo.</h3>
+            <p>For the final mark I set the block in one ink and the word in a second, slightly off register, and tried 36 ink pairs. We went with black and yellow.</p>
+          </div>
+        </li>
+        <li class="step">
+          <figure class="step-media">
+            <img src="images/spot/inkline.jpg" alt="Three hand-inked SPOT logo sketches, curb corner, compass and 10 ft rule, above a row of hand-drawn icons each with one colored dot." width="1920" height="594" loading="lazy">
+          </figure>
+          <div class="step-text">
+            <h3>Inkline icons.</h3>
+            <p>Felt-marker line icons with one stroke weight and a single dot of color, the style the final app’s icons are drawn in.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 7. 다음 작업으로 -->
     <nav class="next-case" aria-label="Next project">
       <p>Next project</p>
       <a href="echo.html">
