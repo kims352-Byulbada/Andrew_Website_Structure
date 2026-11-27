@@ -1,0 +1,96 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>SPOT riso logo — Andrew Kim</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500&display=swap">
+<style>
+/* One riso print on a sheet of stock. Single look by choice: paper and ink, same in any theme. */
+:root{--stock:#efeadf;--sheet:#f7f3ea;--ink:#1a1a1a;--mute:#6b675e;--rule:#d9d3c5;
+ --display:"Barlow Condensed","Arial Narrow",sans-serif;--sans:"Instrument Sans","Helvetica Neue",Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;color-scheme:light}
+*{box-sizing:border-box}
+
+body{margin:0;background:var(--stock);color:var(--ink);font:15px/1.45 var(--sans);
+ padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 40px;
+ display:flex;flex-direction:column;align-items:center}
+.wrap{width:100%;max-width:880px;display:grid;gap:18px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+h1{font:600 34px/1 var(--display);text-transform:uppercase;letter-spacing:.01em;margin:0}
+.hint{font:400 12px var(--mono);color:var(--mute);letter-spacing:.04em;text-transform:uppercase}
+.sheet{position:relative;background:var(--sheet);border:1px solid var(--rule);touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none;aspect-ratio:640/380;max-width:100%;overflow:hidden}
+.sheet:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.sheet svg{display:block;width:100%;height:100%}
+#dot{cursor:grab}
+#dot.drag{cursor:grabbing}
+.bar{display:flex;gap:10px 18px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.inks{display:flex;gap:14px;align-items:center;font:500 13px var(--mono);text-transform:uppercase;letter-spacing:.03em;min-width:0}
+.inks i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.inks span{white-space:nowrap}
+.ctl{display:flex;gap:8px}
+button{font:500 14px var(--sans);background:var(--ink);color:var(--sheet);border:0;height:40px;padding:0 16px;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.count{font:400 12px var(--mono);color:var(--mute)}
+@media (max-width:520px){h1{font-size:28px}.inks{font-size:11px;gap:10px}}
+</style>
+<div class="wrap">
+ <header><h1>Spot · riso</h1><span class="hint">Move to shift the plates · tap to reprint · drag the dot</span></header>
+ <div class="sheet" id="sheet" tabindex="0" role="img" aria-label="SPOT logo printed in two riso inks. Tap or press Enter to reprint in the next ink pair.">
+  <svg viewBox="0 0 640 380" aria-hidden="true">
+   <defs>
+    <filter id="g1" x="0" y="0" width="100%" height="100%"><feTurbulence id="t1" type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="n"/>
+     <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 1.12" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter>
+    <filter id="g2" x="0" y="0" width="100%" height="100%"><feTurbulence id="t2" type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="43" result="n"/>
+     <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.3 1.18" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter>
+    <clipPath id="c1"><rect id="w1" x="0" y="0" width="640" height="380"/></clipPath>
+    <clipPath id="c2"><rect id="w2" x="0" y="0" width="640" height="380"/></clipPath>
+   </defs>
+   <g clip-path="url(#c1)"><g style="mix-blend-mode:multiply" filter="url(#g1)"><path id="blk" d="M60,70h454.0v230h-454.0Z M106.8 215.4V210.2Q106.8 209.2 107.5 208.5Q108.2 207.8 109.2 207.8H127.4Q128.4 207.8 129.10000000000002 208.5Q129.8 209.2 129.8 210.2V214.2Q129.8 222.0 133.7 226.8Q137.6 231.6 143.8 231.6Q150.0 231.6 154.0 227.1Q158.0 222.6 158.0 215.2Q158.0 210.0 155.8 206.2Q153.6 202.4 149.6 199.0Q145.6 195.6 136.8 189.2Q126.8 182.0 120.69999999999999 176.4Q114.6 170.8 110.5 162.9Q106.4 155.0 106.4 144.6Q106.4 128.0 116.4 118.2Q126.4 108.4 142.8 108.4Q159.4 108.4 169.60000000000002 118.7Q179.8 129.0 179.8 146.0V150.8Q179.8 151.8 179.10000000000002 152.5Q178.4 153.2 177.4 153.2H159.4Q158.4 153.2 157.7 152.5Q157.0 151.8 157.0 150.8V145.6Q157.0 137.8 153.1 133.1Q149.2 128.39999999999998 142.8 128.39999999999998Q136.8 128.39999999999998 133.0 132.7Q129.2 137.0 129.2 144.6Q129.2 151.8 133.3 156.8Q137.4 161.8 149.4 170.6Q161.6 179.6 167.8 185.3Q174.0 191.0 177.4 197.8Q180.8 204.6 180.8 214.0Q180.8 231.0 170.60000000000002 241.3Q160.4 251.6 143.8 251.6Q127.2 251.6 117.0 241.6Q106.8 231.6 106.8 215.4Z M277.20000000000005 151.0Q277.20000000000005 169.0 267.70000000000005 180.0Q258.20000000000005 191.0 242.60000000000002 191.0H225.60000000000002Q224.60000000000002 191.0 224.60000000000002 192.0V247.6Q224.60000000000002 248.6 223.90000000000003 249.3Q223.20000000000002 250.0 222.20000000000002 250.0H203.8Q202.8 250.0 202.10000000000002 249.3Q201.4 248.6 201.4 247.6V112.19999999999999Q201.4 111.19999999999999 202.10000000000002 110.49999999999999Q202.8 109.79999999999998 203.8 109.79999999999998H241.4Q252.0 109.79999999999998 260.1 114.99999999999999Q268.20000000000005 120.19999999999999 272.70000000000005 129.6Q277.20000000000005 139.0 277.20000000000005 151.0ZM254.0 151.6Q254.0 141.6 249.5 135.7Q245.0 129.8 237.60000000000002 129.8H225.60000000000002Q224.60000000000002 129.8 224.60000000000002 130.8V171.8Q224.60000000000002 172.8 225.60000000000002 172.8H237.60000000000002Q245.0 172.8 249.5 167.1Q254.0 161.39999999999998 254.0 151.6Z M294.6 213.6V146.39999999999998Q294.6 129.2 305.1 118.8Q315.6 108.4 332.80000000000007 108.4Q350.00000000000006 108.4 360.6 118.8Q371.20000000000005 129.2 371.20000000000005 146.39999999999998V213.6Q371.20000000000005 230.8 360.6 241.2Q350.00000000000006 251.6 332.80000000000007 251.6Q315.6 251.6 305.1 241.2Q294.6 230.8 294.6 213.6ZM348.00000000000006 214.6V145.39999999999998Q348.00000000000006 137.8 343.80000000000007 133.1Q339.6 128.39999999999998 332.80000000000007 128.39999999999998Q326.00000000000006 128.39999999999998 321.9000000000001 133.1Q317.80000000000007 137.8 317.80000000000007 145.39999999999998V214.6Q317.80000000000007 222.2 321.9000000000001 226.89999999999998Q326.00000000000006 231.6 332.80000000000007 231.6Q339.6 231.6 343.80000000000007 226.89999999999998Q348.00000000000006 222.2 348.00000000000006 214.6Z M468.6 112.4V127.6Q468.6 128.6 467.90000000000003 129.3Q467.20000000000005 130.0 466.20000000000005 130.0H440.8Q439.8 130.0 439.8 131.0V247.6Q439.8 248.6 439.1 249.3Q438.40000000000003 250.0 437.40000000000003 250.0H419.0Q418.0 250.0 417.3 249.3Q416.6 248.6 416.6 247.6V131.0Q416.6 130.0 415.6 130.0H391.6Q390.6 130.0 389.90000000000003 129.3Q389.20000000000005 128.6 389.20000000000005 127.6V112.4Q389.20000000000005 111.4 389.90000000000003 110.7Q390.6 110.0 391.6 110.0H466.20000000000005Q467.20000000000005 110.0 467.90000000000003 110.7Q468.6 111.4 468.6 112.4Z" fill-rule="evenodd" fill="#0078bf"/></g></g>
+   <g clip-path="url(#c2)"><g style="mix-blend-mode:multiply" filter="url(#g2)">
+    <path id="ghost" d="M106.8 215.4V210.2Q106.8 209.2 107.5 208.5Q108.2 207.8 109.2 207.8H127.4Q128.4 207.8 129.10000000000002 208.5Q129.8 209.2 129.8 210.2V214.2Q129.8 222.0 133.7 226.8Q137.6 231.6 143.8 231.6Q150.0 231.6 154.0 227.1Q158.0 222.6 158.0 215.2Q158.0 210.0 155.8 206.2Q153.6 202.4 149.6 199.0Q145.6 195.6 136.8 189.2Q126.8 182.0 120.69999999999999 176.4Q114.6 170.8 110.5 162.9Q106.4 155.0 106.4 144.6Q106.4 128.0 116.4 118.2Q126.4 108.4 142.8 108.4Q159.4 108.4 169.60000000000002 118.7Q179.8 129.0 179.8 146.0V150.8Q179.8 151.8 179.10000000000002 152.5Q178.4 153.2 177.4 153.2H159.4Q158.4 153.2 157.7 152.5Q157.0 151.8 157.0 150.8V145.6Q157.0 137.8 153.1 133.1Q149.2 128.39999999999998 142.8 128.39999999999998Q136.8 128.39999999999998 133.0 132.7Q129.2 137.0 129.2 144.6Q129.2 151.8 133.3 156.8Q137.4 161.8 149.4 170.6Q161.6 179.6 167.8 185.3Q174.0 191.0 177.4 197.8Q180.8 204.6 180.8 214.0Q180.8 231.0 170.60000000000002 241.3Q160.4 251.6 143.8 251.6Q127.2 251.6 117.0 241.6Q106.8 231.6 106.8 215.4Z M277.20000000000005 151.0Q277.20000000000005 169.0 267.70000000000005 180.0Q258.20000000000005 191.0 242.60000000000002 191.0H225.60000000000002Q224.60000000000002 191.0 224.60000000000002 192.0V247.6Q224.60000000000002 248.6 223.90000000000003 249.3Q223.20000000000002 250.0 222.20000000000002 250.0H203.8Q202.8 250.0 202.10000000000002 249.3Q201.4 248.6 201.4 247.6V112.19999999999999Q201.4 111.19999999999999 202.10000000000002 110.49999999999999Q202.8 109.79999999999998 203.8 109.79999999999998H241.4Q252.0 109.79999999999998 260.1 114.99999999999999Q268.20000000000005 120.19999999999999 272.70000000000005 129.6Q277.20000000000005 139.0 277.20000000000005 151.0ZM254.0 151.6Q254.0 141.6 249.5 135.7Q245.0 129.8 237.60000000000002 129.8H225.60000000000002Q224.60000000000002 129.8 224.60000000000002 130.8V171.8Q224.60000000000002 172.8 225.60000000000002 172.8H237.60000000000002Q245.0 172.8 249.5 167.1Q254.0 161.39999999999998 254.0 151.6Z M294.6 213.6V146.39999999999998Q294.6 129.2 305.1 118.8Q315.6 108.4 332.80000000000007 108.4Q350.00000000000006 108.4 360.6 118.8Q371.20000000000005 129.2 371.20000000000005 146.39999999999998V213.6Q371.20000000000005 230.8 360.6 241.2Q350.00000000000006 251.6 332.80000000000007 251.6Q315.6 251.6 305.1 241.2Q294.6 230.8 294.6 213.6ZM348.00000000000006 214.6V145.39999999999998Q348.00000000000006 137.8 343.80000000000007 133.1Q339.6 128.39999999999998 332.80000000000007 128.39999999999998Q326.00000000000006 128.39999999999998 321.9000000000001 133.1Q317.80000000000007 137.8 317.80000000000007 145.39999999999998V214.6Q317.80000000000007 222.2 321.9000000000001 226.89999999999998Q326.00000000000006 231.6 332.80000000000007 231.6Q339.6 231.6 343.80000000000007 226.89999999999998Q348.00000000000006 222.2 348.00000000000006 214.6Z M468.6 112.4V127.6Q468.6 128.6 467.90000000000003 129.3Q467.20000000000005 130.0 466.20000000000005 130.0H440.8Q439.8 130.0 439.8 131.0V247.6Q439.8 248.6 439.1 249.3Q438.40000000000003 250.0 437.40000000000003 250.0H419.0Q418.0 250.0 417.3 249.3Q416.6 248.6 416.6 247.6V131.0Q416.6 130.0 415.6 130.0H391.6Q390.6 130.0 389.90000000000003 129.3Q389.20000000000005 128.6 389.20000000000005 127.6V112.4Q389.20000000000005 111.4 389.90000000000003 110.7Q390.6 110.0 391.6 110.0H466.20000000000005Q467.20000000000005 110.0 467.90000000000003 110.7Q468.6 111.4 468.6 112.4Z" fill="#ffe800" transform="translate(7,-6)"/>
+    <circle id="dot" cx="548.0" cy="76" r="24" fill="#ffe800"/>
+   </g></g>
+  </svg>
+ </div>
+ <div class="bar">
+  <div class="inks"><span><i id="sw1"></i><b id="n1">Blue</b></span><span><i id="sw2"></i><b id="n2">Yellow</b></span><span class="count" id="cnt">01 / 16</span></div>
+  <div class="ctl"><button class="ghost" id="prev" type="button">Previous</button><button id="next" type="button">Reprint</button></div>
+ </div>
+</div>
+<script>
+const PAIRS=[["Blue", "#0078bf", "Yellow", "#ffe800"], ["Fluorescent Pink", "#ff48b0", "Yellow", "#ffe800"], ["Teal", "#00838a", "Fluorescent Pink", "#ff48b0"], ["Black", "#1a1a1a", "Yellow", "#ffe800"], ["Fluorescent Pink", "#ff48b0", "Blue", "#0078bf"], ["Federal Blue", "#3d5588", "Sunflower", "#ffb511"], ["Green", "#00a95c", "Fluorescent Pink", "#ff48b0"], ["Orange", "#ff6c2f", "Blue", "#0078bf"], ["Purple", "#765ba7", "Light Lime", "#e3ed55"], ["Black", "#1a1a1a", "Fluorescent Green", "#44d62c"], ["Medium Blue", "#3255a4", "Flame", "#ff4c65"], ["Burgundy", "#914e72", "Mint", "#82d8d5"], ["Hunter Green", "#407060", "Fluorescent Orange", "#ff7477"], ["Yellow", "#ffe800", "Fluorescent Pink", "#ff48b0"], ["Flat Gold", "#bb8b41", "Black", "#1a1a1a"], ["Sunflower", "#ffb511", "Teal", "#00838a"]];
+const $=s=>document.getElementById(s);
+const sheet=$('sheet'),ghost=$('ghost'),dot=$('dot'),blk=$('blk');
+const DOT0={x:548.0,y:76};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let idx=0,busy=false;
+// registration: target offset follows the pointer, drifts back when idle
+let reg={x:7,y:-6},tgt={x:7,y:-6},home={x:7,y:-6};
+let dp={x:0,y:0},dv={x:0,y:0},drag=null;
+function svgPt(e){const r=sheet.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*640,y:(e.clientY-r.top)/r.height*380,w:r.width,h:r.height}}
+function setInks(i){const p=PAIRS[i];blk.setAttribute('fill',p[1]);ghost.setAttribute('fill',p[3]);dot.setAttribute('fill',p[3]);
+ $('sw1').style.background=p[1];$('sw2').style.background=p[3];$('n1').textContent=p[0];$('n2').textContent=p[2];
+ $('cnt').textContent=String(i+1).padStart(2,'0')+' / '+PAIRS.length}
+function wipe(rect,ms,delay){return new Promise(res=>{if(reduce){rect.setAttribute('width',640);return res()}
+ const t0=performance.now()+delay;rect.setAttribute('width',0);
+ (function f(t){const k=Math.min(1,Math.max(0,(t-t0)/ms));const e=1-Math.pow(1-k,3);rect.setAttribute('width',640*e);k<1?requestAnimationFrame(f):res()})(performance.now())})}
+async function reprint(step){if(busy)return;busy=true;idx=(idx+step+PAIRS.length)%PAIRS.length;setInks(idx);
+ $('t1').setAttribute('seed',Math.floor(Math.random()*999));$('t2').setAttribute('seed',Math.floor(Math.random()*999));
+ home={x:(Math.random()<.5?-1:1)*(4+Math.random()*5),y:(Math.random()<.5?-1:1)*(3+Math.random()*5)};tgt={...home};
+ await Promise.all([wipe($('w1'),420,0),wipe($('w2'),420,160)]);busy=false}
+sheet.addEventListener('pointermove',e=>{if(drag)return;const p=svgPt(e);tgt={x:home.x+(p.x-320)/320*12,y:home.y+(p.y-190)/190*10}});
+sheet.addEventListener('pointerleave',()=>{if(!drag)tgt={...home}});
+let downAt=null;
+sheet.addEventListener('pointerdown',e=>{downAt={x:e.clientX,y:e.clientY};if(e.target===dot){const p=svgPt(e);drag={ox:p.x-(DOT0.x+dp.x),oy:p.y-(DOT0.y+dp.y)};dot.classList.add('drag');sheet.setPointerCapture(e.pointerId)}});
+sheet.addEventListener('pointermove',e=>{if(!drag)return;const p=svgPt(e);dp={x:p.x-drag.ox-DOT0.x,y:p.y-drag.oy-DOT0.y};dv={x:0,y:0}});
+sheet.addEventListener('pointerup',e=>{const moved=downAt&&Math.hypot(e.clientX-downAt.x,e.clientY-downAt.y)>6;
+ if(drag){drag=null;dot.classList.remove('drag')} else if(!moved) reprint(1);downAt=null});
+sheet.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();reprint(1)}
+ const k={ArrowLeft:[-2,0],ArrowRight:[2,0],ArrowUp:[0,-2],ArrowDown:[0,2]}[e.key];if(k){e.preventDefault();home={x:home.x+k[0],y:home.y+k[1]};tgt={...home}}});
+$('next').onclick=()=>reprint(1);$('prev').onclick=()=>reprint(-1);
+function tick(){reg.x+=(tgt.x-reg.x)*.12;reg.y+=(tgt.y-reg.y)*.12;
+ if(!drag){dv.x=(dv.x-dp.x*.12)*.82;dv.y=(dv.y-dp.y*.12)*.82;dp.x+=dv.x;dp.y+=dv.y}
+ ghost.setAttribute('transform',`translate(${reg.x.toFixed(2)},${reg.y.toFixed(2)})`);
+ dot.setAttribute('cx',(DOT0.x+dp.x+reg.x*.4).toFixed(1));dot.setAttribute('cy',(DOT0.y+dp.y+reg.y*.4).toFixed(1));
+ requestAnimationFrame(tick)}
+setInks(0);requestAnimationFrame(tick);
+</script>
+</body></html>

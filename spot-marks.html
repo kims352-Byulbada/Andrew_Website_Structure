@@ -1,0 +1,134 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>SPOT live marks — Andrew Kim</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500&display=swap">
+<style>
+/* Riso sheets on stock paper. One printed look, kept in both themes on purpose. */
+:root{--stock:#efeadf;--sheet:#f7f3ea;--ink:#1a1a1a;--mute:#6b675e;--rule:#d9d3c5;
+ --display:"Barlow Condensed","Arial Narrow",sans-serif;--sans:"Instrument Sans","Helvetica Neue",Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--stock);color:var(--ink);font:15px/1.45 var(--sans);
+ padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 48px}
+.wrap{max-width:1240px;margin:0 auto;display:grid;gap:22px}
+header{display:flex;justify-content:space-between;align-items:end;gap:8px 16px;flex-wrap:wrap}
+h1{font:600 40px/1 var(--display);text-transform:uppercase;margin:0}
+.hint{font:400 12px var(--mono);color:var(--mute);letter-spacing:.04em;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 18px}@media (max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+figure{margin:0;display:grid;gap:8px;min-width:0}
+.sheet{background:var(--sheet);border:1px solid var(--rule);aspect-ratio:640/380;max-width:100%;overflow:hidden;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+.sheet:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.sheet svg{display:block;width:100%;height:100%;overflow:visible}
+figcaption{display:flex;justify-content:space-between;gap:4px 10px;align-items:baseline;flex-wrap:wrap}
+figcaption b{font:600 22px/1 var(--display);white-space:nowrap;text-transform:uppercase;letter-spacing:.01em}
+figcaption span{font:400 12px var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.03em}
+.read{font-family:var(--mono);font-weight:500}
+h2{font:600 26px/1 var(--display);text-transform:uppercase;margin:0}
+#sections{display:grid;gap:30px}
+#sections section{display:grid;gap:14px}
+</style>
+<div class="wrap">
+ <header><h1>Spot · live marks</h1><span class="hint">Move anywhere · tap a sheet to try the next colourway</span></header>
+ <div id="sections"></div>
+</div>
+<script>
+const BLOCK="M60,70h454.0v230h-454.0Z M106.8 215.4V210.2Q106.8 209.2 107.5 208.5Q108.2 207.8 109.2 207.8H127.4Q128.4 207.8 129.10000000000002 208.5Q129.8 209.2 129.8 210.2V214.2Q129.8 222.0 133.7 226.8Q137.6 231.6 143.8 231.6Q150.0 231.6 154.0 227.1Q158.0 222.6 158.0 215.2Q158.0 210.0 155.8 206.2Q153.6 202.4 149.6 199.0Q145.6 195.6 136.8 189.2Q126.8 182.0 120.69999999999999 176.4Q114.6 170.8 110.5 162.9Q106.4 155.0 106.4 144.6Q106.4 128.0 116.4 118.2Q126.4 108.4 142.8 108.4Q159.4 108.4 169.60000000000002 118.7Q179.8 129.0 179.8 146.0V150.8Q179.8 151.8 179.10000000000002 152.5Q178.4 153.2 177.4 153.2H159.4Q158.4 153.2 157.7 152.5Q157.0 151.8 157.0 150.8V145.6Q157.0 137.8 153.1 133.1Q149.2 128.39999999999998 142.8 128.39999999999998Q136.8 128.39999999999998 133.0 132.7Q129.2 137.0 129.2 144.6Q129.2 151.8 133.3 156.8Q137.4 161.8 149.4 170.6Q161.6 179.6 167.8 185.3Q174.0 191.0 177.4 197.8Q180.8 204.6 180.8 214.0Q180.8 231.0 170.60000000000002 241.3Q160.4 251.6 143.8 251.6Q127.2 251.6 117.0 241.6Q106.8 231.6 106.8 215.4Z M277.20000000000005 151.0Q277.20000000000005 169.0 267.70000000000005 180.0Q258.20000000000005 191.0 242.60000000000002 191.0H225.60000000000002Q224.60000000000002 191.0 224.60000000000002 192.0V247.6Q224.60000000000002 248.6 223.90000000000003 249.3Q223.20000000000002 250.0 222.20000000000002 250.0H203.8Q202.8 250.0 202.10000000000002 249.3Q201.4 248.6 201.4 247.6V112.19999999999999Q201.4 111.19999999999999 202.10000000000002 110.49999999999999Q202.8 109.79999999999998 203.8 109.79999999999998H241.4Q252.0 109.79999999999998 260.1 114.99999999999999Q268.20000000000005 120.19999999999999 272.70000000000005 129.6Q277.20000000000005 139.0 277.20000000000005 151.0ZM254.0 151.6Q254.0 141.6 249.5 135.7Q245.0 129.8 237.60000000000002 129.8H225.60000000000002Q224.60000000000002 129.8 224.60000000000002 130.8V171.8Q224.60000000000002 172.8 225.60000000000002 172.8H237.60000000000002Q245.0 172.8 249.5 167.1Q254.0 161.39999999999998 254.0 151.6Z M294.6 213.6V146.39999999999998Q294.6 129.2 305.1 118.8Q315.6 108.4 332.80000000000007 108.4Q350.00000000000006 108.4 360.6 118.8Q371.20000000000005 129.2 371.20000000000005 146.39999999999998V213.6Q371.20000000000005 230.8 360.6 241.2Q350.00000000000006 251.6 332.80000000000007 251.6Q315.6 251.6 305.1 241.2Q294.6 230.8 294.6 213.6ZM348.00000000000006 214.6V145.39999999999998Q348.00000000000006 137.8 343.80000000000007 133.1Q339.6 128.39999999999998 332.80000000000007 128.39999999999998Q326.00000000000006 128.39999999999998 321.9000000000001 133.1Q317.80000000000007 137.8 317.80000000000007 145.39999999999998V214.6Q317.80000000000007 222.2 321.9000000000001 226.89999999999998Q326.00000000000006 231.6 332.80000000000007 231.6Q339.6 231.6 343.80000000000007 226.89999999999998Q348.00000000000006 222.2 348.00000000000006 214.6Z M468.6 112.4V127.6Q468.6 128.6 467.90000000000003 129.3Q467.20000000000005 130.0 466.20000000000005 130.0H440.8Q439.8 130.0 439.8 131.0V247.6Q439.8 248.6 439.1 249.3Q438.40000000000003 250.0 437.40000000000003 250.0H419.0Q418.0 250.0 417.3 249.3Q416.6 248.6 416.6 247.6V131.0Q416.6 130.0 415.6 130.0H391.6Q390.6 130.0 389.90000000000003 129.3Q389.20000000000005 128.6 389.20000000000005 127.6V112.4Q389.20000000000005 111.4 389.90000000000003 110.7Q390.6 110.0 391.6 110.0H466.20000000000005Q467.20000000000005 110.0 467.90000000000003 110.7Q468.6 111.4 468.6 112.4Z", WORD="M106.8 215.4V210.2Q106.8 209.2 107.5 208.5Q108.2 207.8 109.2 207.8H127.4Q128.4 207.8 129.10000000000002 208.5Q129.8 209.2 129.8 210.2V214.2Q129.8 222.0 133.7 226.8Q137.6 231.6 143.8 231.6Q150.0 231.6 154.0 227.1Q158.0 222.6 158.0 215.2Q158.0 210.0 155.8 206.2Q153.6 202.4 149.6 199.0Q145.6 195.6 136.8 189.2Q126.8 182.0 120.69999999999999 176.4Q114.6 170.8 110.5 162.9Q106.4 155.0 106.4 144.6Q106.4 128.0 116.4 118.2Q126.4 108.4 142.8 108.4Q159.4 108.4 169.60000000000002 118.7Q179.8 129.0 179.8 146.0V150.8Q179.8 151.8 179.10000000000002 152.5Q178.4 153.2 177.4 153.2H159.4Q158.4 153.2 157.7 152.5Q157.0 151.8 157.0 150.8V145.6Q157.0 137.8 153.1 133.1Q149.2 128.39999999999998 142.8 128.39999999999998Q136.8 128.39999999999998 133.0 132.7Q129.2 137.0 129.2 144.6Q129.2 151.8 133.3 156.8Q137.4 161.8 149.4 170.6Q161.6 179.6 167.8 185.3Q174.0 191.0 177.4 197.8Q180.8 204.6 180.8 214.0Q180.8 231.0 170.60000000000002 241.3Q160.4 251.6 143.8 251.6Q127.2 251.6 117.0 241.6Q106.8 231.6 106.8 215.4Z M277.20000000000005 151.0Q277.20000000000005 169.0 267.70000000000005 180.0Q258.20000000000005 191.0 242.60000000000002 191.0H225.60000000000002Q224.60000000000002 191.0 224.60000000000002 192.0V247.6Q224.60000000000002 248.6 223.90000000000003 249.3Q223.20000000000002 250.0 222.20000000000002 250.0H203.8Q202.8 250.0 202.10000000000002 249.3Q201.4 248.6 201.4 247.6V112.19999999999999Q201.4 111.19999999999999 202.10000000000002 110.49999999999999Q202.8 109.79999999999998 203.8 109.79999999999998H241.4Q252.0 109.79999999999998 260.1 114.99999999999999Q268.20000000000005 120.19999999999999 272.70000000000005 129.6Q277.20000000000005 139.0 277.20000000000005 151.0ZM254.0 151.6Q254.0 141.6 249.5 135.7Q245.0 129.8 237.60000000000002 129.8H225.60000000000002Q224.60000000000002 129.8 224.60000000000002 130.8V171.8Q224.60000000000002 172.8 225.60000000000002 172.8H237.60000000000002Q245.0 172.8 249.5 167.1Q254.0 161.39999999999998 254.0 151.6Z M294.6 213.6V146.39999999999998Q294.6 129.2 305.1 118.8Q315.6 108.4 332.80000000000007 108.4Q350.00000000000006 108.4 360.6 118.8Q371.20000000000005 129.2 371.20000000000005 146.39999999999998V213.6Q371.20000000000005 230.8 360.6 241.2Q350.00000000000006 251.6 332.80000000000007 251.6Q315.6 251.6 305.1 241.2Q294.6 230.8 294.6 213.6ZM348.00000000000006 214.6V145.39999999999998Q348.00000000000006 137.8 343.80000000000007 133.1Q339.6 128.39999999999998 332.80000000000007 128.39999999999998Q326.00000000000006 128.39999999999998 321.9000000000001 133.1Q317.80000000000007 137.8 317.80000000000007 145.39999999999998V214.6Q317.80000000000007 222.2 321.9000000000001 226.89999999999998Q326.00000000000006 231.6 332.80000000000007 231.6Q339.6 231.6 343.80000000000007 226.89999999999998Q348.00000000000006 222.2 348.00000000000006 214.6Z M468.6 112.4V127.6Q468.6 128.6 467.90000000000003 129.3Q467.20000000000005 130.0 466.20000000000005 130.0H440.8Q439.8 130.0 439.8 131.0V247.6Q439.8 248.6 439.1 249.3Q438.40000000000003 250.0 437.40000000000003 250.0H419.0Q418.0 250.0 417.3 249.3Q416.6 248.6 416.6 247.6V131.0Q416.6 130.0 415.6 130.0H391.6Q390.6 130.0 389.90000000000003 129.3Q389.20000000000005 128.6 389.20000000000005 127.6V112.4Q389.20000000000005 111.4 389.90000000000003 110.7Q390.6 110.0 391.6 110.0H466.20000000000005Q467.20000000000005 110.0 467.90000000000003 110.7Q468.6 111.4 468.6 112.4Z", DX=548.0, DY=76;
+const INKS=[["#0078bf","#ffe800"],["#ff48b0","#ffe800"],["#00838a","#ff48b0"],["#1a1a1a","#ffe800"],["#ff48b0","#0078bf"],["#3d5588","#ffb511"],["#00a95c","#ff48b0"],["#ff6c2f","#0078bf"],["#765ba7","#e3ed55"],["#1a1a1a","#44d62c"],["#3255a4","#ff4c65"],["#914e72","#82d8d5"]];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NS='http://www.w3.org/2000/svg';
+const MARKS=[
+ {k:'eye',name:'Eye',note:'Watches your cursor, blinks'},
+ {k:'compass',name:'Compass',note:'Needle points at you'},
+ {k:'lock',name:'Viewfinder',note:'Brackets lock on the block'},
+ {k:'ruler',name:'10 ft rule',note:'Distance from the curb dot'}];
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+const BL='#0078bf',YE='#ffe800',WH='#ffffff',PA='#f7f3ea',BK='#1a1a1a';
+const RECT="M60,70h454v230h-454Z";
+const PAL=[
+ {key:'blue',title:'On blue',bg:BL,type:'knock',blk:YE,mb:0,ghost:PA,gx:7,gy:-6,b:YE,a:BL,tail:{fill:PA}},
+ {key:'paper',title:'On paper',bg:PA,type:'knock',blk:BL,mb:1,ghost:YE,gx:7,gy:-6,b:BL,a:YE,tail:{fill:YE}},
+ {key:'B2',title:'B2 · White / blue block',bg:WH,type:'knock',blk:BL,mb:0,ghost:'none',gx:0,gy:0,b:BL,a:WH,tail:{fill:WH,stroke:BL}},
+ {key:'B8',title:'B8 · Blue outline',bg:BL,type:'outline',blk:WH,mb:0,ghost:WH,gx:0,gy:0,b:WH,a:BL,tail:{fill:BL,stroke:WH}},
+ {key:'Y1',title:'Y1 · Yellow sheet',bg:YE,type:'knock',blk:BK,mb:0,ghost:'none',gx:0,gy:0,b:BK,a:YE,tail:{fill:YE,stroke:BK}},
+ {key:'Y5',title:'Y5 · Yellow, white ghost',bg:YE,type:'knock',blk:BK,mb:0,ghost:WH,gx:7,gy:-6,b:BK,a:YE,tail:{fill:WH,stroke:BK}},
+ {key:'Y3',title:'Y3 · Paper / yellow block',bg:PA,type:'knock',blk:YE,mb:1,ghost:BK,gx:7,gy:-6,b:BK,a:YE,tail:{fill:YE,stroke:BK}},
+ {key:'Y4',title:'Y4 · Black frame',bg:YE,type:'outline',blk:BK,mb:0,ghost:BK,gx:0,gy:0,b:BK,a:YE,tail:{fill:YE,stroke:BK}}];
+const tiles=[];let TN=0;
+[0,1,4,5].map(i=>[PAL[i],i]).forEach(([pal,pi])=>{const sec=document.createElement('section');sec.innerHTML=`<h2>${pal.title}</h2><div class="grid"></div>`;document.getElementById('sections').appendChild(sec);const grid=sec.querySelector('.grid');
+MARKS.forEach((m,i)=>{
+ const fig=document.createElement('figure');
+ fig.innerHTML=`<div class="sheet" tabindex="0" role="img" aria-label="SPOT logo, ${m.name} variant. ${m.note}."></div><figcaption><b>${String(i+1).padStart(2,'0')} ${m.name}</b><span>${m.note}<span class="read" data-r></span></span></figcaption>`;
+ grid.appendChild(fig);
+ const sheet=fig.querySelector('.sheet');
+ const svg=el('svg',{viewBox:'0 0 640 380','aria-hidden':'true'},sheet);
+ const id='t'+(TN++);
+ svg.innerHTML=`<defs>
+ <filter id="${id}a" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="${3+i}" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.55 1.2" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter>
+ <filter id="${id}b" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="${40+i}" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.7 1.22" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter><clipPath id="${id}e"><circle cx="${DX}" cy="${DY}" r="46"/></clipPath></defs>
+ <g data-gb filter="url(#${id}a)"><path data-blk d="${BLOCK}" fill-rule="evenodd"/></g>
+ <g data-gg filter="url(#${id}b)"><path data-ghost d="${WORD}" transform="translate(7,-6)"/></g><g filter="url(#${id}b)"><g data-mark></g></g>`;
+ const t={m,sheet,svg,mark:svg.querySelector('[data-mark]'),ghost:svg.querySelector('[data-ghost]'),blk:svg.querySelector('[data-blk]'),read:fig.querySelector('[data-r]'),pal:pi,s:{},id};
+ build(t);paint(t);tiles.push(t);
+ const next=()=>{t.pal=(t.pal+1)%PAL.length;paint(t);if(t.m.k==='spark')t.s.tw=performance.now();if(t.m.k==='pin')drop(t,t.p)};
+ sheet.addEventListener('click',next);
+ sheet.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();next()}});
+})});
+function paint(t){const P=PAL[t.pal],a=P.a,b=P.b;t.sheet.style.background=P.bg;
+ const out=P.type==='outline';t.blk.setAttribute('d',out?RECT:BLOCK);t.blk.setAttribute('fill',out?'none':P.blk);t.blk.setAttribute('stroke',out?P.blk:'none');t.blk.setAttribute('stroke-width',out?10:0);
+ t.ghost.setAttribute('fill',P.ghost);const mb=P.mb?'multiply':'normal';t.svg.querySelector('[data-gb]').style.mixBlendMode=mb;t.svg.querySelector('[data-gg]').style.mixBlendMode=mb;
+ t.mark.querySelectorAll('[data-s]').forEach(n=>{n.setAttribute('fill',P.tail.fill);n.setAttribute('stroke',P.tail.stroke||'none');n.setAttribute('stroke-width',P.tail.stroke?3:0)});
+ t.mark.querySelectorAll('[data-b]').forEach(n=>n.setAttribute(n.dataset.b,b));t.mark.querySelectorAll('[data-a]').forEach(n=>n.setAttribute(n.dataset.a,a))}
+function build(t){const g=t.mark,k=t.m.k;
+ if(k==='eye'){el('circle',{cx:DX,cy:DY,r:46,'data-b':'fill'},g);t.s.pupil=el('circle',{cx:DX,cy:DY,r:19,'data-a':'fill'},g);t.s.lid=el('rect',{x:DX-48,y:DY-48,width:96,height:0,'data-a':'fill','clip-path':`url(#${t.id}e)`},g)}
+ if(k==='pin'){t.s.ring=el('ellipse',{cx:DX,cy:DY+40,rx:0,ry:0,fill:'none','stroke-width':4,'data-b':'stroke'},g);
+  t.s.pin=el('g',{},g);el('path',{d:'M0,0 C-22,-28 -26,-40 -26,-52 A26,26 0 1 1 26,-52 C26,-40 22,-28 0,0Z','data-b':'fill'},t.s.pin);el('circle',{cx:0,cy:-52,r:10,'data-a':'fill'},t.s.pin);t.p={x:DX,y:DY+40}}
+ if(k==='compass'){el('circle',{cx:DX,cy:DY+10,r:52,fill:'none','stroke-width':8,'data-b':'stroke'},g);
+  for(let a=0;a<360;a+=90)el('line',{x1:DX,y1:DY+10-52,x2:DX,y2:DY+10-38,'stroke-width':7,'data-b':'stroke',transform:`rotate(${a} ${DX} ${DY+10})`},g);
+  t.s.n=el('g',{},g);el('path',{d:'M0,-40 L12,0 L0,8 L-12,0Z','data-b':'fill'},t.s.n);el('path',{d:'M0,40 L12,0 L-12,0Z','data-s':'1'},t.s.n);t.s.ang=0}
+ if(k==='lock'){t.s.br=el('g',{},g);[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([sx,sy])=>el('path',{d:`M${sx*30},${sy*14} V${sy*30} H${sx*14}`,fill:'none','stroke-width':9,'stroke-linecap':'square','data-b':'stroke',transform:`scale(1)`},t.s.br));
+  t.s.c={x:DX,y:DY,w:1,h:1};t.s.cx=el('circle',{cx:0,cy:0,r:9,'data-b':'fill'},t.s.br)}
+ if(k==='ruler'){t.s.ln=el('line',{x1:DX,y1:DY,x2:DX,y2:DY,'stroke-width':8,'stroke-dasharray':'2 12','stroke-linecap':'round','data-b':'stroke'},g);
+  el('circle',{cx:DX,cy:DY,r:24,'data-b':'fill'},g);t.s.end=el('circle',{cx:DX,cy:DY,r:9,'data-b':'fill'},g);
+  t.s.tag=el('g',{},g);el('rect',{x:-56,y:-22,width:112,height:44,'data-a':'fill'},t.s.tag);t.s.txt=el('text',{x:0,y:8,'text-anchor':'middle','font-size':26,'font-family':'IBM Plex Mono, monospace','font-weight':500,fill:'#f7f3ea'},t.s.tag);t.s.txt.textContent='0 FT'}
+ if(k==='radar'){el('circle',{cx:DX,cy:DY+10,r:52,fill:'none','stroke-width':6,'data-b':'stroke'},g);el('circle',{cx:DX,cy:DY+10,r:26,fill:'none','stroke-width':4,'data-b':'stroke'},g);
+  t.s.sw=el('path',{d:'M0,0 L52,0 A52,52 0 0 0 36.8,-36.8Z','data-b':'fill',opacity:.9},g);t.s.blip=el('circle',{cx:DX,cy:DY,r:0,'data-b':'fill'},g);t.s.rings=[];t.s.a=0;t.s.last=0}
+ if(k==='spark'){t.s.sq=el('rect',{x:DX-66,y:DY-60,width:132,height:132,'data-b':'fill'},g);t.s.st=el('g',{},g);el('path',{d:'M0,-62 C0,-18.6 18.6,0 62,0 C 18.6,0 0,18.6 0,62 C0,18.6 -18.6,0 -62,0 C-18.6,0 0,-18.6 0,-62 Z','data-a':'fill',transform:'translate(6,5)'},t.s.st);el('path',{d:'M0,-56 C0,-16.8 16.8,0 56,0 C 16.8,0 0,16.8 0,56 C0,16.8 -16.8,0 -56,0 C-16.8,0 0,-16.8 0,-56 Z',fill:'#f7f3ea'},t.s.st);el('path',{d:'M0,-30 C0,-10.2 10.2,0 30,0 C 10.2,0 0,10.2 0,30 C0,10.2 -10.2,0 -30,0 C-10.2,0 0,-10.2 0,-30 Z','data-a':'fill',opacity:.85},t.s.st);t.s.r=0;t.s.k=1;t.s.tw=0}
+ if(k==='rings'){t.s.rg=[];for(let n=0;n<6;n++)t.s.rg.push(el('circle',{cx:DX,cy:DY+6,r:10+n*11,fill:'none','stroke-width':6,'data-b':'stroke'},g));t.s.c={x:DX,y:DY+6}}
+ if(k==='burst'){t.s.b=el('g',{},g);for(let n=0;n<16;n++){const a1=n*22.5*Math.PI/180,a2=(n*22.5+11.25)*Math.PI/180;el('path',{d:`M0,0 L${(64*Math.cos(a1)).toFixed(1)},${(64*Math.sin(a1)).toFixed(1)} L${(64*Math.cos(a2)).toFixed(1)},${(64*Math.sin(a2)).toFixed(1)}Z`,[n%2?'data-a':'data-b']:'fill'},t.s.b)}t.s.r=0;t.s.v=0}
+}
+function drop(t,p){t.s.dropT=performance.now();t.p={...p}}
+// pointer in each svg's coordinates (also outside the sheet)
+let px=null,py=null;addEventListener('pointermove',e=>{px=e.clientX;py=e.clientY});
+tiles.forEach(t=>{if(t.m.k==='pin')t.sheet.addEventListener('pointerdown',e=>{const p=local(t);if(p)drop(t,p)})});
+function local(t){if(px==null)return null;const r=t.sheet.getBoundingClientRect();return{x:(px-r.left)/r.width*640,y:(py-r.top)/r.height*380,inside:px>=r.left&&px<=r.right&&py>=r.top&&py<=r.bottom}}
+let blinkAt=performance.now()+2500;
+function frame(now){
+ tiles.forEach(t=>{const p=local(t)||{x:DX-120,y:DY+120,inside:false},s=t.s,k=t.m.k;
+  // ghost plate drifts with the pointer when it is over this sheet
+  const OX=PAL[t.pal].gx,OY=PAL[t.pal].gy;const tx=p.inside?OX+(p.x-320)/320*10:OX,ty=p.inside?OY+(p.y-190)/190*8:OY;s.gx=(s.gx??OX)+(tx-(s.gx??OX))*.1;s.gy=(s.gy??OY)+(ty-(s.gy??OY))*.1;t.ghost.setAttribute('transform',`translate(${s.gx.toFixed(2)},${s.gy.toFixed(2)})`);
+  if(k==='eye'){const dx=p.x-DX,dy=p.y-DY,d=Math.hypot(dx,dy)||1,r=Math.min(24,d*.2);const ex=DX+dx/d*r,ey=DY+dy/d*r;s.ex=(s.ex??DX)+(ex-(s.ex??DX))*.25;s.ey=(s.ey??DY)+(ey-(s.ey??DY))*.25;
+   s.pupil.setAttribute('cx',s.ex.toFixed(1));s.pupil.setAttribute('cy',s.ey.toFixed(1));
+   const bt=now-blinkAt;let h=0;if(bt>0&&bt<180&&!reduce)h=96*Math.sin(bt/180*Math.PI);if(bt>180)blinkAt=now+2000+Math.random()*3000;s.lid.setAttribute('height',h.toFixed(1))}
+  if(k==='pin'){const d=s.dropT?now-s.dropT:9999;const fall=Math.min(1,d/450);const e=reduce?1:1-Math.pow(1-fall,2);
+   let y=t.p.y-140*(1-e);if(fall>=1&&!reduce){const b=(d-450)/500;if(b<1)y-=18*Math.sin(b*Math.PI)*(1-b)}
+   s.pin.setAttribute('transform',`translate(${t.p.x.toFixed(1)},${y.toFixed(1)})`);
+   const rr=d>450?Math.min(1,(d-450)/900):0;s.ring.setAttribute('cx',t.p.x);s.ring.setAttribute('cy',t.p.y);s.ring.setAttribute('rx',(10+50*rr).toFixed(1));s.ring.setAttribute('ry',(4+16*rr).toFixed(1));s.ring.setAttribute('opacity',(d>450?1-rr:0).toFixed(2))}
+  if(k==='compass'){const a=Math.atan2(p.y-(DY+10),p.x-DX)*180/Math.PI+90;let diff=((a-s.ang+540)%360)-180;s.v=((s.v||0)+diff*.06)*.82;s.ang+=s.v;s.n.setAttribute('transform',`translate(${DX},${DY+10}) rotate(${s.ang.toFixed(1)})`)}
+  if(k==='lock'){const onB=p.inside&&p.x>60&&p.x<514&&p.y>70&&p.y<300;const tg=onB?{x:287,y:185,w:7.6,h:4.1}:{x:p.inside?p.x:DX,y:p.inside?p.y:DY,w:1,h:1};
+   for(const q of['x','y','w','h'])s.c[q]+=(tg[q]-s.c[q])*.16;
+   s.br.querySelectorAll('path').forEach((n,j)=>{const sx=j%2?1:-1,sy=j>1?1:-1;n.setAttribute('transform',`translate(${(sx*30*(s.c.w-1)).toFixed(1)},${(sy*30*(s.c.h-1)).toFixed(1)})`)});
+   s.br.setAttribute('transform',`translate(${s.c.x.toFixed(1)},${s.c.y.toFixed(1)})`);s.cx.setAttribute('r',onB?0:9);t.read.textContent=onB?' · locked':''}
+  if(k==='ruler'){const tx2=p.inside?p.x:DX-140,ty2=p.inside?p.y:DY+150;s.x2=(s.x2??DX)+(tx2-(s.x2??DX))*.2;s.y2=(s.y2??DY)+(ty2-(s.y2??DY))*.2;
+   s.ln.setAttribute('x2',s.x2.toFixed(1));s.ln.setAttribute('y2',s.y2.toFixed(1));s.end.setAttribute('cx',s.x2.toFixed(1));s.end.setAttribute('cy',s.y2.toFixed(1));
+   const ft=Math.hypot(s.x2-DX,s.y2-DY)/30;s.txt.textContent=(ft<10?ft.toFixed(1):Math.round(ft))+' FT';s.tag.querySelector('rect').setAttribute('fill',ft<10?'#e5322d':PAL[t.pal].b);s.txt.setAttribute('fill',ft<10?'#ffffff':PAL[t.pal].a);
+   s.tag.setAttribute('transform',`translate(${((DX+s.x2)/2).toFixed(1)},${((DY+s.y2)/2-26).toFixed(1)})`);t.read.textContent=ft>=10?' · clear':' · too close'}
+  if(k==='spark'){const a=Math.atan2(p.y-(DY+6),p.x-DX)*180/Math.PI;const tr=p.inside?a*0.25:0;s.r+=(tr-s.r)*.1;const sc=1;s.k+=(sc-s.k)*.3;s.st.setAttribute('transform',`translate(${DX},${DY+6}) rotate(${s.r.toFixed(1)}) scale(${s.k.toFixed(3)})`)}
+  if(k==='rings'){const tx=p.inside?DX+(p.x-DX)*.06:DX,ty=p.inside?DY+6+(p.y-DY-6)*.06:DY+6;s.c.x+=(tx-s.c.x)*.12;s.c.y+=(ty-s.c.y)*.12;s.rg.forEach((c,n)=>{const f=n/5;c.setAttribute('cx',(DX+(s.c.x-DX)*f*1.8).toFixed(1));c.setAttribute('cy',(DY+6+(s.c.y-DY-6)*f*1.8).toFixed(1))})}
+  if(k==='burst'){const sp=p.inside?Math.hypot(p.x-DX,p.y-DY)/400:0;s.v+=((reduce?0:0.3+sp*4)-s.v)*.05;s.r=(s.r+s.v)%360;s.b.setAttribute('transform',`translate(${DX},${DY+6}) rotate(${s.r.toFixed(1)})`)}
+  if(k==='radar'){s.a=(s.a+(reduce?0:2.2))%360;s.sw.setAttribute('transform',`translate(${DX},${DY+10}) rotate(${s.a.toFixed(1)})`);
+   const pa=(Math.atan2(p.y-(DY+10),p.x-DX)*180/Math.PI+360)%360,hit=Math.abs(((s.a-pa+540)%360)-180-(-22))<6;
+   if(hit&&now-s.last>500){s.last=now;s.bx=DX+Math.cos(pa*Math.PI/180)*40;s.by=DY+10+Math.sin(pa*Math.PI/180)*40}
+   const age=(now-s.last)/700;s.blip.setAttribute('cx',(s.bx||DX).toFixed(1));s.blip.setAttribute('cy',(s.by||DY).toFixed(1));s.blip.setAttribute('r',age<1?(10*(1-age)).toFixed(1):0)}
+ });requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+</script>
+</body></html>

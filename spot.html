@@ -50,6 +50,7 @@
           <div><dt>Tools</dt><dd>Figma, FigJam, HTML prototype</dd></div>
         </dl>
         <p class="spec-links">
+          <a class="button" href="https://spot-pitch-deck-omega.vercel.app/V3Prototype/app.html">Try the prototype</a>
           <a class="button" href="https://spot-pitch-deck-omega.vercel.app/PitchDeck/">View the pitch deck</a>
         </p>
       </aside>
@@ -209,6 +210,24 @@
         </li>
         <li class="step">
           <figure class="step-media">
+            <iframe class="live-embed" src="spot-riso.html" title="Interactive SPOT riso logo. Move to shift the plates, tap to reprint in the next ink pair, drag the dot." loading="lazy"></iframe>
+          </figure>
+          <div class="step-text">
+            <h3>A logo that prints itself.</h3>
+            <p>I made the riso mark interactive. The two plates shift with your cursor like an off-register print, a tap reprints it in the next of 16 ink pairs, and the dot springs back when you drag it. Try it.</p>
+          </div>
+        </li>
+        <li class="step">
+          <figure class="step-media">
+            <iframe class="live-embed" src="spot-marks.html" title="SPOT live marks: eye, compass, viewfinder and 10 ft rule versions of the logo that react to the cursor, in eight colourways." loading="lazy"></iframe>
+          </figure>
+          <div class="step-text">
+            <h3>Live marks.</h3>
+            <p>Four versions of the dot that react to you: an eye that follows the cursor and blinks, a compass needle that points at you, viewfinder brackets that lock onto the block, and a ruler that measures 10 feet from the curb. Tap any sheet for the next colourway.</p>
+          </div>
+        </li>
+        <li class="step">
+          <figure class="step-media">
             <img src="images/spot/inkline.jpg" alt="Three hand-inked SPOT logo sketches: curb corner, compass and 10 ft rule, each with a yellow dot." width="1920" height="395" loading="lazy">
           </figure>
           <div class="inkline" data-inkline aria-label="Animated Inkline icons. Hover or tap an icon to replay it."></div>
@@ -242,5 +261,13 @@
   <!-- 시계 (+ 움직임 줄이기 설정이면 영상 자동재생 멈춤) -->
   <script src="page.js"></script>
   <script src="inkline.js"></script>
+  <!-- 인터랙티브 로고 iframe 높이를 내용에 맞춤 (같은 사이트 파일이라 높이를 읽을 수 있음) -->
+  <script>
+    document.querySelectorAll('.live-embed').forEach((f) => {
+      const fit = () => { try { f.style.height = f.contentDocument.documentElement.scrollHeight + 'px'; } catch (e) {} };
+      f.addEventListener('load', () => { fit(); setTimeout(fit, 600); });
+      addEventListener('resize', fit);
+    });
+  </script>
 </body>
 </html>
