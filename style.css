@@ -319,3 +319,34 @@ img.media { display: block; height: auto; object-fit: cover; }
   .marquee-track { animation: none; }  /* 링은 script.js에서 처리 */
   .card-inner, .reveal-list li { transition: none; }
 }
+
+/* SPOT Inkline icons (spot.html) */
+.inkline{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:24px 8px;padding:40px 32px;background:#fbfbf9;color:#141414;--dot:#fbc909;margin-bottom:16px}
+.ink-cell{display:grid;justify-items:center;gap:10px;background:none;border:0;padding:0;cursor:pointer;color:inherit;font:inherit}
+.ink-cell svg{width:64px;height:64px;overflow:visible}
+.ink-cell span{font-size:13px;color:#5c5c58}
+.ink-cell:focus-visible{outline:2px solid #141414;outline-offset:4px}
+/* draw-on */
+.inkline .cl{fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1;stroke-dashoffset:1}
+.inkline .on .cl{transition:stroke-dashoffset var(--d,700ms) cubic-bezier(.2,.7,.2,1) var(--delay,0ms);stroke-dashoffset:0}
+.inkline .dot{transform-box:fill-box;transform-origin:center;opacity:0;transform:scale(.6)}
+.inkline .on .dot{transition:opacity 120ms ease var(--dd,700ms),transform 120ms ease var(--dd,700ms);opacity:1;transform:none}
+.inkline .play .dot.drop{animation:drop 520ms cubic-bezier(.3,.6,.4,1)}
+.inkline .play .dot.rise{animation:rise 700ms ease-in-out}
+.inkline .play .dot.drip{animation:drip 640ms ease-in}
+.inkline .play .dot.pop{animation:pop 360ms ease-out}
+.inkline .play .dot.flash{animation:flash 380ms ease-out}
+.inkline .play .dot.pulse{animation:pulse 900ms ease-out}
+.inkline .play .dot.stamp{animation:stamp 420ms cubic-bezier(.4,1.6,.5,1)}
+.inkline .play .dot.nudge{animation:nudge 500ms ease-in-out}
+.inkline .play .dot.orbit{animation:orbit 900ms ease-in-out}
+@keyframes drop{0%{transform:translateY(-14px);opacity:0}60%{transform:translateY(2px);opacity:1}100%{transform:none}}
+@keyframes rise{0%,100%{transform:none}50%{transform:translateY(-10px)}}
+@keyframes drip{0%{transform:none}70%{transform:translateY(8px)}100%{transform:none}}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.25)}100%{transform:none}}
+@keyframes flash{0%{transform:scale(1)}40%{transform:scale(1.6);opacity:.5}100%{transform:none;opacity:1}}
+@keyframes pulse{0%,100%{transform:none}30%{transform:scale(.7)}60%{transform:scale(1.15)}}
+@keyframes stamp{0%{transform:scale(1.8);opacity:0}100%{transform:none;opacity:1}}
+@keyframes nudge{0%,100%{transform:none}30%{transform:translate(3px,-3px)}65%{transform:translate(-2px,1px)}}
+@keyframes orbit{0%{transform:none}50%{transform:translate(-8px,10px)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.inkline .cl{stroke-dashoffset:0!important;transition:none!important}.inkline .dot{opacity:1!important;transform:none!important;transition:none!important;animation:none!important}}
